@@ -171,7 +171,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--plum);min-height:32px
         </svg>
         <div class="ringtxt"><div class="big" id="tm">5:00</div><div class="sub" id="tmLbl">Today's sit</div></div>
       </div>
-      <div class="now" style="text-align:left;margin:4px 0 12px"><div class="fl" style="margin:0 0 6px">How are you arriving? <span style="font-weight:400">Tap any that fit.</span></div><div class="chips" id="feelPre"></div><p id="nowTip" style="margin:8px 0 0;font-size:15px"></p></div>
+      <div class="now" style="text-align:left;margin:4px 0 12px"><div class="fl" style="margin:0 0 6px">How are you arriving? <span style="font-weight:400">Tap any that fit.</span></div><div class="chips" id="feelPre"></div><div class="hb otherRow" id="otherRowPre" hidden><input type="text" id="otherPre" maxlength="24" placeholder="Name it in your own words" style="flex:1;min-width:0"><button class="btn" data-add="pre">Add</button></div><p id="nowTip" style="margin:8px 0 0;font-size:15px"></p></div>
       <div class="row"><button class="btn pri" id="mGo">Begin</button><button class="btn ghost" id="mReset">Reset</button></div>
       <div class="dur"><label for="mDur">Session length</label><select id="mDur"></select></div>
       <div class="dur" style="font-size:13px"><a href="privacy.html#grounding">Something difficult coming up? Grounding help</a></div>
@@ -180,7 +180,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--plum);min-height:32px
 
     <div class="card"><h3>The Inner Practice</h3><p class="muted" style="margin:0 0 6px">Three pillars, every day.</p><div class="checks" id="checks"></div></div>
 
-    <div class="card" id="afterCard" hidden><h3>After practice</h3><p class="muted" style="margin:0 0 6px">How do you feel now? Noticing the shift is part of the practice.</p><div class="chips" id="feelPost"></div></div>
+    <div class="card" id="afterCard" hidden><h3>After practice</h3><p class="muted" style="margin:0 0 6px">How do you feel now? Noticing the shift is part of the practice.</p><div class="chips" id="feelPost"></div><div class="hb otherRow" id="otherRowPost" hidden><input type="text" id="otherPost" maxlength="24" placeholder="Name it in your own words" style="flex:1;min-width:0"><button class="btn" data-add="post">Add</button></div></div>
 
     <div class="card">
       <h3>Appreciation</h3><p class="muted" style="margin:0 0 10px">Three things you're grateful for today.</p>
@@ -292,7 +292,7 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,Math.round(+v||a)));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS='mindful-discipline-v1',RATES={gentle:.1,steady:.2,bold:.35};
 const PROMPTS=["What is asking for my attention today?","Where did I feel resistance, and what was underneath it?","What did I do today that my future self will thank me for?","What am I holding onto that I could release?","Describe a moment today when you felt fully present.","What would discipline look like tomorrow, in one small act?","Who showed up for me recently, and how can I show up for them?","What story am I telling myself that may not be true?","What drained me today? What filled me?","If I trusted the process completely, what would I stop worrying about?","What lesson keeps returning to me?","What does my body need from me this week?","Where am I growing, even if it's slow?","What would I do today if I weren't afraid of looking foolish?"];
-const FEEL=['Calm','Grateful','Hopeful','Anxious','Overwhelmed','Restless','Frustrated','Sad','Tired','Numb'],HARD=['Anxious','Overwhelmed','Restless','Frustrated','Sad','Tired','Numb','Lonely'],BUSY=['Anxious','Overwhelmed','Restless','Frustrated'],LOW=['Tired','Numb'];
+const FEEL=['Calm','Content','Happy','Grateful','Anxious','Overwhelmed','Restless','Frustrated','Sad','Tired','Numb'],HARD=['Anxious','Overwhelmed','Restless','Frustrated','Sad','Tired','Numb','Lonely'],BUSY=['Anxious','Overwhelmed','Restless','Frustrated'],LOW=['Tired','Numb'];
 const BREATHS=[
  {id:'sigh',name:'Cyclic sighing',rec:1,st:[['Breathe in',2,.82],['Top up',1,1],['Long sigh out',6,0]],best:'Stress, anxiety, or resetting after a hard moment.',how:'Breathe in through your nose. Before breathing out, take a second short breath in to fill your lungs completely. Then let it all out slowly through your mouth.',why:'Long exhales slow your heart rate and settle your nervous system. In a Stanford study, 5 minutes a day improved mood more than mindfulness meditation alone.',src:['Read the Stanford study','https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/']},
  {id:'ext',name:'Long exhale',st:[['Breathe in',4,1],['Breathe out',6,0]],best:'Beginners, or any time you want to settle quickly.',how:'Breathe in through your nose for 4. Breathe out slowly, through your nose or pursed lips, for 6.',why:'A breath out that\'s longer than the breath in signals your body to slow down. It\'s the simplest way to use that effect.'},
@@ -420,7 +420,7 @@ function render(){
   if(!S.profile){openSheet(true);return}
   const p=plan(),k=tk(),d=S.days[k]||day(k),s=streaks();S._full=full(d);
   $('#stk').textContent=s.cur;$('#fit').textContent=fitness()+'%';
-  const fe=d.feel||{};['pre','post'].forEach(w=>{$('#feel'+(w==='pre'?'Pre':'Post')).innerHTML=FEEL.map(f=>`<button data-w="${w}" data-f="${f}" class="${(fe[w]||[]).includes(f)?'on':''}" aria-pressed="${(fe[w]||[]).includes(f)}">${f}</button>`).join('')});
+  const fe=d.feel||{};['pre','post'].forEach(w=>{const sel=fe[w]||[],extra=sel.filter(x=>!FEEL.includes(x));$('#feel'+(w==='pre'?'Pre':'Post')).innerHTML=[...FEEL,...extra].map(f=>`<button data-w="${w}" data-f="${esc(f)}" class="${sel.includes(f)?'on':''}" aria-pressed="${sel.includes(f)}">${esc(f)}</button>`).join('')+`<button data-other="${w}" aria-expanded="${!$('#otherRow'+(w==='pre'?'Pre':'Post')).hidden}">Other…</button>`});
   const h=new Date().getHours();$('#hello').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(S.profile.name?', '+S.profile.name:'')+(s.cur===0&&totals().f>0&&!full(d)?' · Welcome back. Every return is a rep, and your progress is still here.':' · Level '+(p.L+1));
   // duration select
   const sel=$('#mDur'),opts=[...new Set([2,3,5,7,10,12,15,20,25,30,40,45,60,75,90,120,p.m])].sort((a,b)=>a-b);
@@ -551,7 +551,9 @@ function drawEntry(){
   if(!d||!partial(d)&&!d.j){$('#entry').innerHTML=`<h3>${esc(dt)}</h3><p class="muted">Nothing logged. Tap a square to see that day.</p>`;return}
   $('#entry').innerHTML=`<h3>${esc(dt)}</h3><p class="muted">${full(d)?'Full day':'Partial day'} · ${Math.round((d.med||0)/60)} min meditated · ${Math.round((d.jSecs||0)/60)} min writing${d.breath?' · '+Math.round(d.breath/60)+' min breathwork':''}</p>${d.feel&&(d.feel.pre||[]).length?`<p class="muted">Arrived: ${esc(d.feel.pre.join(', '))}${(d.feel.post||[]).length?' · Left: '+esc(d.feel.post.join(', ')):''}</p>`:''}${d.g&&d.g.some(x=>x)?`<b>Grateful for</b><ol>${d.g.filter(x=>x).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${d.j?`<b>Journal</b><p>${esc(d.j)}</p>`:''}`;
 }
-document.querySelectorAll('#feelPre,#feelPost').forEach(c=>c.onclick=e=>{const b=e.target.closest('button[data-f]');if(!b)return;const k=tk(),d=day(k),f=d.feel=Object.assign({pre:[],post:[]},d.feel),a=f[b.dataset.w]=[...(f[b.dataset.w]||[])],i=a.indexOf(b.dataset.f);i<0?a.push(b.dataset.f):a.splice(i,1);queue(k);render()});
+function addOther(w){const W=w==='pre'?'Pre':'Post',inp=$('#other'+W),v=inp.value.trim().replace(/\s+/g,' ').slice(0,24);if(!v)return;const k=tk(),d=day(k),f=d.feel=Object.assign({pre:[],post:[]},d.feel),a=f[w]=[...(f[w]||[])],nice=v.charAt(0).toUpperCase()+v.slice(1);if(!a.includes(nice))a.push(nice);inp.value='';$('#otherRow'+W).hidden=true;queue(k);render()}
+document.querySelectorAll('.otherRow').forEach(r=>{r.querySelector('button').onclick=()=>addOther(r.querySelector('button').dataset.add);r.querySelector('input').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addOther(r.querySelector('button').dataset.add)}}});
+document.querySelectorAll('#feelPre,#feelPost').forEach(c=>c.onclick=e=>{const o=e.target.closest('button[data-other]');if(o){const W=o.dataset.other==='pre'?'Pre':'Post',row=$('#otherRow'+W);row.hidden=!row.hidden;o.setAttribute('aria-expanded',!row.hidden);if(!row.hidden)$('#other'+W).focus();return}const b=e.target.closest('button[data-f]');if(!b)return;const k=tk(),d=day(k),f=d.feel=Object.assign({pre:[],post:[]},d.feel),a=f[b.dataset.w]=[...(f[b.dataset.w]||[])],i=a.indexOf(b.dataset.f);i<0?a.push(b.dataset.f):a.splice(i,1);queue(k);render()});
 $('#heat').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;sel=b.dataset.k;render()};
 function routeHash(){const h=(location.hash||'').slice(1),map={train:'today',practice:'practice',reps:'plan',history:'log',badges:'badges'};
   if(h==='setup'&&S.profile){document.querySelector('.tabs button[data-v=plan]').click();openSheet(false);return}
