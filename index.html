@@ -85,7 +85,7 @@ textarea{width:100%;min-height:180px;resize:vertical;line-height:1.6}
 textarea:disabled{opacity:.6}
 .done{background:var(--plum);color:var(--bg);border:0;text-align:center}
 .done h2{font-size:30px}
-.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px max(8px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px max(8px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom))}
 .tabs button{background:none;border:0;min-height:52px;font-size:11px;font-weight:600;color:var(--mute);display:grid;justify-items:center;gap:2px;border-radius:12px}
 .tabs button[aria-current=page]{color:var(--plum);background:var(--plumbg)}
 .tabs svg{width:22px;height:22px}
@@ -147,6 +147,9 @@ details summary{cursor:pointer;font-weight:600;color:var(--plum);min-height:32px
 .plist{margin:6px 0 4px;padding-left:20px}.plist li{margin:6px 0}.plist b{color:var(--plum)}
 .tag{display:inline-block;background:var(--plumbg);color:var(--plum);border-radius:10px;padding:2px 10px;font-size:13px;font-weight:700;margin-bottom:6px}
 .snd{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.snd select{margin:0}.vol{width:110px;accent-color:#e59a2b}
+.ctitle{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;text-align:left}.ctitle h3{margin:0}.ctitle .muted{font-size:14px}
+.prow{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;margin:0 0 10px}.prow .prompt{flex:1}
+.btn.sm{min-height:40px;padding:0 12px;font-size:14px;flex:none}
 .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center;z-index:10}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .muted{color:var(--mute);font-size:14px}
@@ -161,7 +164,10 @@ details summary{cursor:pointer;font-weight:600;color:var(--plum);min-height:32px
   <div class="note" id="note" hidden></div>
 
   <section id="v-today">
+    <div class="card"><h3>The Inner Practice</h3><p class="muted" style="margin:0 0 6px">Three pillars, every day.</p><div class="checks" id="checks"></div></div>
+
     <div class="card ringcard" id="mcard">
+      <div class="ctitle"><h3>Meditation</h3><span class="muted">Presence</span></div>
       <div class="ringbox">
         <svg viewBox="0 0 240 240" aria-hidden="true">
           <defs><radialGradient id="rg" cx="50%" cy="40%"><stop offset="0" stop-color="#e59a2b" stop-opacity=".35"/><stop offset="1" stop-color="#e59a2b" stop-opacity=".05"/></radialGradient></defs>
@@ -174,16 +180,16 @@ details summary{cursor:pointer;font-weight:600;color:var(--plum);min-height:32px
       <div class="now" style="text-align:left;margin:4px 0 12px"><div class="fl" style="margin:0 0 6px">How are you arriving? <span style="font-weight:400">Tap any that fit.</span></div><div class="chips" id="feelPre"></div><div class="hb otherRow" id="otherRowPre" hidden><input type="text" id="otherPre" maxlength="24" placeholder="Name it in your own words" style="flex:1;min-width:0"><button class="btn" data-add="pre">Add</button></div><p id="nowTip" style="margin:8px 0 0;font-size:15px"></p></div>
       <div class="row"><button class="btn pri" id="mGo">Begin</button><button class="btn ghost" id="mReset">Reset</button></div>
       <div class="dur"><label for="mDur">Session length</label><select id="mDur"></select></div>
-      <div class="dur" style="font-size:13px"><a href="privacy.html#grounding">Something difficult coming up? Grounding help</a></div>
+      <div class="dur"><a class="btn ghost sm" href="privacy.html#grounding" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--plum);font-size:13px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z"/></svg>Something hard coming up? Grounding help</a></div>
       <div class="dur snd">Sound <select class="sndSel" aria-label="Background sound"><option value="none">Silence</option><option value="fountain">Fountain</option><option value="rain">Rain</option><option value="ocean">Ocean waves</option><option value="wind">Wind</option><option value="bowl">Singing bowl</option></select> <input type="range" class="vol" min="0" max="1" step="0.05" value="0.6" aria-label="Volume"></div>
     </div>
 
-    <div class="card"><h3>The Inner Practice</h3><p class="muted" style="margin:0 0 6px">Three pillars, every day.</p><div class="checks" id="checks"></div></div>
 
-    <div class="card" id="afterCard" hidden><h3>After practice</h3><p class="muted" style="margin:0 0 6px">How do you feel now? Noticing the shift is part of the practice.</p><div class="chips" id="feelPost"></div><div class="hb otherRow" id="otherRowPost" hidden><input type="text" id="otherPost" maxlength="24" placeholder="Name it in your own words" style="flex:1;min-width:0"><button class="btn" data-add="post">Add</button></div></div>
+
+
 
     <div class="card">
-      <h3>Appreciation</h3><p class="muted" style="margin:0 0 10px">Three things you're grateful for today.</p>
+      <div class="ctitle"><h3>Appreciation</h3><span class="muted">Gratitude</span></div><div class="prow"><p class="prompt" id="gPrompt" style="margin:0">Three things you're grateful for today.</p><button class="btn ghost sm" id="gShuf" aria-label="Shuffle gratitude prompts">Shuffle prompts</button></div>
       <div class="g"><span>1</span><input type="text" id="g0" maxlength="200" placeholder="Something or someone"></div>
       <div class="g"><span>2</span><input type="text" id="g1" maxlength="200" placeholder="A moment from today"></div>
       <div class="g"><span>3</span><input type="text" id="g2" maxlength="200" placeholder="Something about yourself"></div>
@@ -192,17 +198,24 @@ details summary{cursor:pointer;font-weight:600;color:var(--plum);min-height:32px
     </div>
 
     <div class="card">
-      <h3>Awareness</h3>
-      <p class="prompt" id="prompt"></p>
+      <div class="ctitle"><h3>Awareness</h3><span class="muted">Journaling</span></div>
+      <div class="prow"><p class="prompt" id="prompt" style="margin:0"></p><button class="btn ghost sm" id="jShuf" aria-label="Shuffle journal prompt">Shuffle prompt</button></div>
       <div class="jbar"><b id="jt">0:00 / 5:00</b><button class="btn" id="jGo">Start writing</button></div>
       <textarea id="jTxt" disabled placeholder="Press Start writing when you're ready. Write freely. This space is yours and no one else reads it."></textarea>
     </div>
+
+    <div class="card" id="afterCard" hidden><h3>After practice</h3><p class="muted" style="margin:0 0 6px">How do you feel now? Noticing the shift is part of the practice.</p><div class="chips" id="feelPost"></div><div class="hb otherRow" id="otherRowPost" hidden><input type="text" id="otherPost" maxlength="24" placeholder="Name it in your own words" style="flex:1;min-width:0"><button class="btn" data-add="post">Add</button></div></div>
     <div id="stretch"></div>
     <div id="doneCard"></div>
     <div class="card" id="circle" hidden><h3>The Circle</h3><p class="muted" id="circleSum">Others practicing alongside you show up here.</p><ul class="wall" id="wall"></ul></div>
   </section>
 
   <section id="v-plan" hidden>
+    <div class="card"><h3>The Inner Practice</h3><p class="muted" style="margin:0 0 6px">Today</p><div class="checks" id="checks2"></div></div>
+    <div class="card"><h3>Your record</h3><div class="stats" id="stats"></div></div>
+    <div class="card"><h3>Last 12 weeks</h3><div class="heat" id="heat"></div>
+      <div class="legend"><span><i style="background:var(--sun)"></i>Full day</span><span><i style="background:var(--plum);opacity:.45"></i>Partial</span><span><i style="background:var(--line)"></i>Missed</span></div></div>
+    <div class="card entry" id="entry"></div>
     <div class="card"><h2>Mindful Reps</h2><p class="muted" style="margin:0">Progressive meditation training that gradually develops your capacity for stillness, focus and presence.</p></div>
     <div class="card" id="planTop"></div>
     <div class="card"><h3>Your levels</h3><p class="muted">Each level unlocks when you complete at least 5 full days in a training week. <b>Discipline without punishment.</b> Levels never go down. If life gets in the way, you stay at this level another week. Your rhythm also holds through a single missed day, because patience, compassion and acceptance are part of the practice too.</p><ul class="steps" id="steps"></ul></div>
@@ -230,12 +243,6 @@ details summary{cursor:pointer;font-weight:600;color:var(--plum);min-height:32px
     <p class="muted" style="font-size:13px;text-align:center">Cultiva supports everyday wellbeing. It isn't therapy or medical care. <a href="privacy.html">Privacy &amp; Care</a></p>
   </section>
 
-  <section id="v-log" hidden>
-    <div class="card"><h3>Your record</h3><div class="stats" id="stats"></div></div>
-    <div class="card"><h3>Last 12 weeks</h3><div class="heat" id="heat"></div>
-      <div class="legend"><span><i style="background:var(--sun)"></i>Full day</span><span><i style="background:var(--plum);opacity:.45"></i>Partial</span><span><i style="background:var(--line)"></i>Missed</span></div></div>
-    <div class="card entry" id="entry"></div>
-  </section>
 
   <section id="v-practice" hidden>
     <div class="card" id="lockCard" hidden></div>
@@ -263,7 +270,6 @@ details summary{cursor:pointer;font-weight:600;color:var(--plum);min-height:32px
   <button data-v="today" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Train</button>
   <button data-v="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h8"/></svg>Practice</button>
   <button data-v="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h4v-5H4zM10 19h4V9h-4zM16 19h4V4h-4z"/></svg>Reps</button>
-  <button data-v="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>History</button>
   <button data-v="badges"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 21l5-3 5 3-1.5-7"/></svg>Badges</button>
 </nav>
 
@@ -298,6 +304,8 @@ const fmt=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,Math.round(+v||a)));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS='mindful-discipline-v1',RATES={gentle:.1,steady:.2,bold:.35};
+const GPROMPTS=[["Someone who made life easier lately","A small comfort you noticed today","Something your body did for you"],["A person you're glad exists","Something that made you smile recently","A lesson a hard moment taught you"],["A place where you feel at peace","Something you have now that you once wished for","A skill you're proud of"],["A kindness someone showed you","Something beautiful you saw this week","A choice you made that you're glad about"],["Someone who believed in you","A simple pleasure you can enjoy today","A way you've grown this year"],["Something in nature you appreciate","A conversation that stayed with you","Something about today that went right"],["A memory that still makes you warm inside","Something that's easier than it used to be","A part of your routine you enjoy"]];
+let jShift=0,gShift=0;
 const PROMPTS=["What is asking for my attention today?","Where did I feel resistance, and what was underneath it?","What did I do today that my future self will thank me for?","What am I holding onto that I could release?","Describe a moment today when you felt fully present.","What would discipline look like tomorrow, in one small act?","Who showed up for me recently, and how can I show up for them?","What story am I telling myself that may not be true?","What drained me today? What filled me?","If I trusted the process completely, what would I stop worrying about?","What lesson keeps returning to me?","What does my body need from me this week?","Where am I growing, even if it's slow?","What would I do today if I weren't afraid of looking foolish?"];
 const FEEL=['Calm','Content','Happy','Grateful','Anxious','Overwhelmed','Restless','Frustrated','Sad','Tired','Numb'],HARD=['Anxious','Overwhelmed','Restless','Frustrated','Sad','Tired','Numb','Lonely'],BUSY=['Anxious','Overwhelmed','Restless','Frustrated'],LOW=['Tired','Numb'];
 const BREATHS=[
@@ -433,10 +441,13 @@ function render(){
   const sel=$('#mDur'),opts=[...new Set([2,3,5,7,10,12,15,20,25,30,40,45,60,75,90,120,p.m])].sort((a,b)=>a-b);
   if(!mt.run&&!(mt.left>0)&&sel.dataset.t!==String(p.m)){sel.innerHTML=opts.map(m=>`<option value="${m}"${m===p.m?' selected':''}>${m} min${m===p.m?' · program':''}</option>`).join('');sel.dataset.t=p.m}
   drawTimer();
-  const items=[['Presence','Meditate · '+p.m+' min',d.mDone,d.mDone?Math.round(d.med/60)+' min sat':Math.floor((d.med||0)/60)+' of '+p.m+' min'],['Awareness','Journal · '+p.j+' min',d.jDone,d.jDone?'Written':fmt(d.jSecs||0)+' of '+p.j+' min'],['Appreciation','Gratitude · 3 things',d.gDone,d.gDone?'Saved':'Not yet']];
+  const items=[['Presence','Meditation · '+p.m+' min',d.mDone,d.mDone?Math.round(d.med/60)+' min sat':Math.floor((d.med||0)/60)+' of '+p.m+' min'],['Appreciation','Gratitude · 3 things',d.gDone,d.gDone?'Saved':'Not yet'],['Awareness','Journaling · '+p.j+' min',d.jDone,d.jDone?'Written':fmt(d.jSecs||0)+' of '+p.j+' min']];
   $('#checks').innerHTML=items.map(i=>`<div class="ck${i[2]?' on':''}"><div class="dot">${i[2]?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>':''}</div><div><b>${i[0]}</b> · ${i[1]}<small>${i[3]}</small></div></div>`).join('');
+  $('#checks2').innerHTML=$('#checks').innerHTML;
   gIn.forEach((x,i)=>{if(document.activeElement!==x)x.value=(d.g&&d.g[i])||''});gState();$('#gSave').textContent=d.gDone?'Saved ✓':'Save gratitude';
   const doy=Math.floor((parse(k)-new Date(parse(k).getFullYear(),0,0))/864e5);const pre=(d.feel&&d.feel.pre)||[],hard=pre.filter(x=>HARD.includes(x)),soft=pre.filter(x=>!HARD.includes(x));$('#prompt').textContent=hard.length?`You named ${hard.join(' and ').toLowerCase()}. Where do you notice it in your body, and what might it be asking for?`:soft.length?`You arrived feeling ${soft[0].toLowerCase()}. What helped create that, and how can you protect it?`:PROMPTS[doy%PROMPTS.length];
+  if(jShift>0){$('#prompt').textContent=PROMPTS[(doy+jShift)%PROMPTS.length]}
+  {const gp=GPROMPTS[(doy+gShift)%GPROMPTS.length];gIn.forEach((x,i)=>x.placeholder=gp[i]);$('#gPrompt').textContent=gShift?'Need a spark? Try these:':'Three things you\'re grateful for today.'}
   if(document.activeElement!==$('#jTxt'))$('#jTxt').value=d.j||'';drawJ();
   $('#doneCard').innerHTML=full(d)?`<div class="card done"><h2>The Inner Practice is complete.</h2><p>You showed up for yourself. ${s.cur} day${s.cur===1?'':'s'} unbroken. That's Mindful Discipline.</p></div>`:'';
   // plan
@@ -561,12 +572,14 @@ function drawEntry(){
 function addOther(w){const W=w==='pre'?'Pre':'Post',inp=$('#other'+W),v=inp.value.trim().replace(/\s+/g,' ').slice(0,24);if(!v)return;const k=tk(),d=day(k),f=d.feel=Object.assign({pre:[],post:[]},d.feel),a=f[w]=[...(f[w]||[])],nice=v.charAt(0).toUpperCase()+v.slice(1);if(!a.includes(nice))a.push(nice);inp.value='';$('#otherRow'+W).hidden=true;queue(k);render()}
 document.querySelectorAll('.otherRow').forEach(r=>{r.querySelector('button').onclick=()=>addOther(r.querySelector('button').dataset.add);r.querySelector('input').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addOther(r.querySelector('button').dataset.add)}}});
 document.querySelectorAll('#feelPre,#feelPost').forEach(c=>c.onclick=e=>{const o=e.target.closest('button[data-other]');if(o){const W=o.dataset.other==='pre'?'Pre':'Post',row=$('#otherRow'+W);row.hidden=!row.hidden;o.setAttribute('aria-expanded',!row.hidden);if(!row.hidden)$('#other'+W).focus();return}const b=e.target.closest('button[data-f]');if(!b)return;const k=tk(),d=day(k),f=d.feel=Object.assign({pre:[],post:[]},d.feel),a=f[b.dataset.w]=[...(f[b.dataset.w]||[])],i=a.indexOf(b.dataset.f);i<0?a.push(b.dataset.f):a.splice(i,1);queue(k);render()});
+$('#jShuf').onclick=()=>{jShift++;render()};
+$('#gShuf').onclick=()=>{gShift++;render()};
 $('#heat').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;sel=b.dataset.k;render()};
-function routeHash(){const h=(location.hash||'').slice(1),map={train:'today',practice:'practice',reps:'plan',history:'log',badges:'badges'};
+function routeHash(){const h=(location.hash||'').slice(1),map={train:'today',practice:'practice',reps:'plan',history:'plan',badges:'badges'};
   if(h==='setup'&&S.profile){document.querySelector('.tabs button[data-v=plan]').click();openSheet(false);return}
   const v=map[h];if(v){const b=document.querySelector('.tabs button[data-v='+v+']');if(b)b.click()}}
 window.addEventListener('hashchange',routeHash);setTimeout(routeHash,0);
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('.tabs button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','page');['today','practice','plan','log','badges'].forEach(v=>$('#v-'+v).hidden=v!==view);scrollTo(0,0)});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('.tabs button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','page');['today','practice','plan','badges'].forEach(v=>$('#v-'+v).hidden=v!==view);scrollTo(0,0)});
 
 // ---------- setup ----------
 function openSheet(first){
