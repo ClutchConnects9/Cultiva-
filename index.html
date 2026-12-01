@@ -207,6 +207,13 @@ details summary{cursor:pointer;font-weight:600;color:var(--plum);min-height:32px
     <div class="card" id="planTop"></div>
     <div class="card"><h3>Your levels</h3><p class="muted">Each level unlocks when you complete at least 5 full days in a training week. <b>Discipline without punishment.</b> Levels never go down. If life gets in the way, you stay at this level another week. Your rhythm also holds through a single missed day, because patience, compassion and acceptance are part of the practice too.</p><ul class="steps" id="steps"></ul></div>
     <div class="row"><button class="btn" id="editPlan">Edit program</button><button class="btn" id="copyJ">Copy my journal</button></div>
+    <div class="card" style="margin-top:14px" id="remCard">
+      <h3>Daily reminder</h3>
+      <p class="muted" style="margin:0 0 10px">Pick a time and Cultiva will add a repeating daily reminder to your phone's calendar. You stay in control: change or delete it any time in your calendar.</p>
+      <div class="hb"><label for="remTime" style="font-weight:600">Remind me at</label><input type="time" id="remTime" value="07:00" style="min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:6px 10px;font-size:16px"></div>
+      <div class="row" style="justify-content:flex-start"><button class="btn pri" id="remIcs">Add to my calendar</button><a class="btn" id="remG" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Google Calendar</a></div>
+      <p class="muted" style="font-size:13px;margin:8px 0 0">On iPhone, tap <b>Add to my calendar</b>, then <b>Add All</b>. If you use Google Calendar, tap that button instead. Want a morning and an evening reminder? Add one, change the time, and add again.</p>
+    </div>
     <div class="card" style="margin-top:14px" id="dataCard">
       <h3>Your data</h3>
       <p class="muted" style="margin:0 0 4px">Everything you write stays on this device. A backup lets you move your progress to another phone, or between your browser and home screen app.</p>
@@ -442,7 +449,7 @@ function render(){
   const today=parse(k),mon=addD(today,-((today.getDay()+6)%7)-77);let cells='';
   for(let i=0;i<84;i++){const dd=addD(mon,i),kk=key(dd),x=S.days[kk];cells+=dd>today?'<button class="x" tabindex="-1" aria-hidden="true"></button>':`<button data-k="${kk}" class="${full(x)?'f':partial(x)?'p':''}${kk===sel?' t':''}" aria-label="${dd.toDateString()}"></button>`}
   $('#heat').innerHTML=cells;
-  drawEntry();drawPractice();drawBk();drawNow(d);$('#afterCard').hidden=!((d.med||0)>0);checkUnlocks();
+  drawEntry();drawPractice();drawBk();drawRem();drawNow(d);$('#afterCard').hidden=!((d.med||0)>0);checkUnlocks();
   document.querySelectorAll('.sndSel').forEach(x=>x.value=soundSel());document.querySelectorAll('.vol').forEach(x=>{if(document.activeElement!==x)x.value=volSel()});
   // badges
   const v=badgeVals(),have=S.profile.badges||[];
@@ -573,6 +580,18 @@ $('#setup').onsubmit=e=>{
   S.profile={name:$('#fName').value.trim().slice(0,40),username:$('#fUser').value.trim().replace(/^@/,'').replace(/[^A-Za-z0-9_]/g,'').slice(0,20),mStart:ms,mGoal:Math.max(ms,clamp($('#fMg').value,2,120)),jStart:js,jGoal:Math.max(js,clamp($('#fJg').value,3,60)),pace:(document.querySelector('input[name=pace]:checked')||{}).value||'steady',startDate:old&&!$('#fRestart').checked?old.startDate:tk(),badges:old&&old.badges||[]};
   $('#fRestart').checked=false;$('#sheet').hidden=true;queue('profile');checkBadges(true);render();toast(old?'Program updated':'Program set. Begin when ready.');
 };
+// ---------- calendar reminder ----------
+const APPURL=/^https?:/.test(location.protocol)?location.origin+'/':'https://cultiva-s1md.onrender.com/';
+const REM_T='Cultiva: your Inner Practice',REM_D='Presence, Awareness, Appreciation. A few minutes is enough. Missed a day? No punishment, just begin again.';
+function remStart(){const [h,m]=($('#remTime').value||'07:00').split(':').map(Number),d=new Date();d.setHours(h,m,0,0);if(d<=new Date())d.setDate(d.getDate()+1);return d}
+function icsDate(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00'}
+function icsEsc(t){return t.replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n')}
+function drawRem(){const t=S.profile&&S.profile.remTime;if(t&&document.activeElement!==$('#remTime'))$('#remTime').value=t;const d=remStart(),e=new Date(d.getTime()+600000);
+  $('#remG').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(REM_T)+'&dates='+icsDate(d)+'/'+icsDate(e)+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY')+'&details='+encodeURIComponent(REM_D+'\n'+APPURL)}
+$('#remTime').onchange=()=>{if(S.profile){S.profile.remTime=$('#remTime').value;queue('profile')}drawRem()};
+$('#remIcs').onclick=()=>{const d=remStart(),now=new Date(),stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cultiva//Daily Reminder//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:cultiva-'+now.getTime()+'@cultiva','DTSTAMP:'+stamp,'DTSTART:'+icsDate(d),'DURATION:PT10M','RRULE:FREQ=DAILY','SUMMARY:'+icsEsc(REM_T),'DESCRIPTION:'+icsEsc(REM_D+'\n'+APPURL),'URL:'+APPURL,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(REM_T),'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='cultiva-reminder.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);if(S.profile){S.profile.remTime=$('#remTime').value;queue('profile')}toast('Open the file to add it to your calendar')}catch(e){toast('Couldn\'t create the file here. Try the Google Calendar button.')}};
 // ---------- backup & restore ----------
 function bkPayload(){return {app:'cultiva',v:1,exported:new Date().toISOString(),profile:S.profile,days:S.days}}
 function b64e(str){const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s)}
