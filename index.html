@@ -53,7 +53,7 @@ button{cursor:pointer}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
 .card h2{font-size:28px;margin-bottom:6px}.card h3{font-size:24px;margin-bottom:8px}
 .ringcard{text-align:center;padding:22px 18px}
-.ringbox{position:relative;width:min(78vw,280px);aspect-ratio:1;margin:0 auto 14px}
+.ringbox{position:relative;width:min(60vw,230px);aspect-ratio:1;margin:0 auto 12px}
 .ringbox svg{width:100%;height:100%;display:block}
 .ringtxt{position:absolute;inset:0;display:grid;place-content:center}
 .big{font:400 clamp(48px,14vw,64px)/1 "Instrument Serif",serif;font-variant-numeric:tabular-nums}
@@ -70,11 +70,14 @@ button{cursor:pointer}
 select,input[type=text],input[type=number],textarea{background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 12px;font-size:16px}
 select{margin-left:6px}
 .checks{display:grid;gap:8px}
-.ck{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.ck{display:flex;align-items:center;gap:12px;padding:6px 4px;border-bottom:1px solid var(--line)}
 .ck:last-child{border:0}
 .dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center}
 .ck.on .dot{background:var(--sun);border-color:var(--sun);color:var(--sunink)}
-.ck small{display:block;color:var(--mute);font-size:13px}
+.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ck{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 6px;border:1px solid var(--line);border-radius:16px}.ck:last-child{border:1px solid var(--line)}
+.ck.on{background:var(--plumbg);border-color:var(--plumbg)}
+.ckt b{display:block;font-size:14px}.ckt span{display:block;font-size:12px;color:var(--plum);font-weight:600}.ckt small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 .g{display:flex;gap:10px;align-items:center;margin-bottom:8px}
 .g span{font:400 24px/1 "Instrument Serif",serif;color:var(--plum);width:18px}
 .g input{flex:1}
@@ -147,7 +150,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--plum);min-height:32px
 .plist{margin:6px 0 4px;padding-left:20px}.plist li{margin:6px 0}.plist b{color:var(--plum)}
 .tag{display:inline-block;background:var(--plumbg);color:var(--plum);border-radius:10px;padding:2px 10px;font-size:13px;font-weight:700;margin-bottom:6px}
 .snd{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.snd select{margin:0}.vol{width:110px;accent-color:#e59a2b}
-.ctitle{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;text-align:left}.ctitle h3{margin:0}.ctitle .muted{font-size:14px}
+.ctitle{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:2px;margin-bottom:8px;text-align:left}.ctitle h3{margin:0;white-space:nowrap}.ctitle .muted{font-size:14px}
 .prow{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;margin:0 0 10px}.prow .prompt{flex:1}
 .jmodes button{min-height:36px;font-size:13px;padding:0 12px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -162,6 +165,11 @@ details summary{cursor:pointer;font-weight:600;color:var(--plum);min-height:32px
 .pe summary b{display:block;color:var(--plum)}.pe summary span{font-size:14px;color:var(--mute);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pe p{white-space:pre-wrap;margin:6px 0}.pe ol{margin:6px 0;padding-left:22px}
 .intentShow{font-style:italic;color:var(--plum);margin:-4px 0 10px;font-size:15px}
+.sset{margin:6px 0 10px;text-align:center}.sset summary{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;font-size:14px;color:var(--ink);font-weight:600;list-style:none}.sset summary::-webkit-details-marker{display:none}.sset[open] summary{margin-bottom:6px}
+.prep{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.prephd{text-align:left;font:400 20px "Instrument Serif",serif;margin-bottom:8px}.prephd span{font:13px Manrope,sans-serif;color:var(--mute)}
+body.focusing .tabs,body.focusing .pills,body.focusing #v-today>.card:not(#mcard),body.focusing #v-today>#doneCard,body.focusing #note,body.focusing #mcard .ctitle,body.focusing #mcard .sset,body.focusing #mcard .prep,body.focusing #mcard>.dur{display:none!important}
+body.focusing #mcard{border-color:transparent;box-shadow:none;background:transparent;margin-top:6vh}body.focusing #intentShow{font-size:19px;margin:8px 0 16px}
+.focusHint{display:none}body.focusing .focusHint{display:block;text-align:center;color:var(--mute);font-size:13px;margin-top:6px}
 .btn.sm{min-height:40px;padding:0 12px;font-size:14px;flex:none}
 .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center;z-index:10}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -177,7 +185,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--plum);min-height:32px
   <div class="note" id="note" hidden></div>
 
   <section id="v-today">
-    <div class="card"><h3>The Inner Practice</h3><p class="muted" style="margin:0 0 6px">Three pillars, every day.</p><div class="checks" id="checks"></div></div>
+    <div class="card"><div class="ctitle"><h3>The Inner Practice</h3><span class="muted">Three pillars, every day</span></div><div class="checks" id="checks"></div></div>
 
     <div class="card ringcard" id="mcard">
       <div class="ctitle"><h3>Meditation</h3><span class="muted">Presence</span></div>
@@ -191,13 +199,18 @@ details summary{cursor:pointer;font-weight:600;color:var(--plum);min-height:32px
         <div class="ringtxt"><div class="big" id="tm">5:00</div><div class="sub" id="tmLbl">Today's session</div></div>
       </div>
       <p class="intentShow" id="intentShow" hidden></p>
-      <div class="intent" style="text-align:left;margin:4px 0 14px"><label class="fl" for="intent" style="display:block;margin:0 0 6px">Set an intention <span style="font-weight:400">(optional)</span></label><input type="text" id="intent" maxlength="140" placeholder="What do you want to bring to this session?" style="width:100%"><div class="chips" id="intentChips" style="margin-top:8px"></div><details style="margin-top:8px"><summary>Guided intentions</summary><p class="muted" style="font-size:13px;margin:4px 0 6px">Tap one, then fill in the blank in your own words.</p><div class="chips" id="guidedChips"></div></details></div>
-      <div class="now" style="text-align:left;margin:4px 0 12px"><div class="fl" style="margin:0 0 6px">How are you arriving? <span style="font-weight:400">Tap any that fit.</span></div><div class="chips" id="feelPre"></div><div class="hb otherRow" id="otherRowPre" hidden><input type="text" id="otherPre" maxlength="24" placeholder="Name it in your own words" style="flex:1;min-width:0"><button class="btn" data-add="pre">Add</button></div><p id="nowTip" style="margin:8px 0 0;font-size:15px"></p></div>
-      <div class="row"><button class="btn pri" id="mGo">Begin</button><button class="btn ghost" id="mReset">Reset</button></div>
+      <div class="row" style="margin-bottom:6px"><button class="btn pri" id="mGo">Begin</button><button class="btn ghost" id="mReset">Reset</button></div>
+      <p class="focusHint">Focus mode. Press Pause to see everything again.</p>
+      <details class="sset" id="sset"><summary id="ssetSum">Session settings</summary>
       <div class="dur"><label for="mDur">Session length</label><select id="mDur"></select></div>
-      <div class="dur"><a class="btn ghost sm" href="privacy.html#grounding" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--plum);font-size:13px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z"/></svg>Something hard coming up? Grounding help</a></div>
       <div class="dur snd">Sound <select class="sndSel" aria-label="Background sound"><option value="none">Silence</option><option value="fountain">Fountain</option><option value="rain">Rain</option><option value="ocean">Ocean waves</option><option value="wind">Wind</option><option value="bowl">Singing bowl</option><option value="om">Om chant</option></select> <input type="range" class="vol" min="0" max="1" step="0.05" value="0.6" aria-label="Volume"></div>
       <p class="muted" style="font-size:12px;margin:6px 0 0">Your screen stays on during a session so the timer and sound keep going. Never practice while driving or operating machinery.</p>
+      </details>
+      <div class="prep" id="prep"><div class="prephd">Before you begin <span>(optional)</span></div>
+      <div class="intent" style="text-align:left;margin:4px 0 14px"><label class="fl" for="intent" style="display:block;margin:0 0 6px">Set an intention <span style="font-weight:400">(optional)</span></label><input type="text" id="intent" maxlength="140" placeholder="What do you want to bring to this session?" style="width:100%"><div class="chips" id="intentChips" style="margin-top:8px"></div><details style="margin-top:8px"><summary>Guided intentions</summary><p class="muted" style="font-size:13px;margin:4px 0 6px">Tap one, then fill in the blank in your own words.</p><div class="chips" id="guidedChips"></div></details></div>
+      <div class="now" style="text-align:left;margin:4px 0 12px"><div class="fl" style="margin:0 0 6px">How are you arriving? <span style="font-weight:400">Tap any that fit.</span></div><div class="chips" id="feelPre"></div><div class="hb otherRow" id="otherRowPre" hidden><input type="text" id="otherPre" maxlength="24" placeholder="Name it in your own words" style="flex:1;min-width:0"><button class="btn" data-add="pre">Add</button></div><p id="nowTip" style="margin:8px 0 0;font-size:15px"></p></div>
+      </div>
+      <div class="dur"><a class="btn ghost sm" href="privacy.html#grounding" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--plum);font-size:13px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z"/></svg>Something hard coming up? Grounding help</a></div>
     </div>
 
 
@@ -413,7 +426,7 @@ function drawTimer(){
   const p=S.profile?plan():null,sel=+$('#mDur').value||5,active=mt.run||mt.left>0;
   $('#tm').textContent=fmt(active?mt.left:sel*60);
   const frac=active&&mt.dur?(mt.dur-mt.left)/mt.dur:0;$('#arc').style.strokeDashoffset=678.6*(1-frac);
-  $('#mcard').classList.toggle('run',mt.run);
+  $('#mcard').classList.toggle('run',mt.run);document.body.classList.toggle('focusing',mt.run);{const o=document.querySelector('#mcard .sndSel'),sn=o.options[o.selectedIndex];$('#ssetSum').innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>'+esc((+$('#mDur').value||5)+' min · '+(sn?sn.text:'Silence'))+' <span class="muted" style="font-weight:400">· change</span>'}
   $('#mGo').textContent=mt.run?'Pause':mt.left>0?'Resume':'Begin';
   const d=S.days[tk()];$('#tmLbl').textContent=p?(d&&d.mDone?'Done today · '+Math.round(d.med/60)+' min practiced':'Today\'s set · '+p.m+' min'+(d&&d.med>0?' · '+Math.floor(d.med/60)+' so far':'')):'';
 }
@@ -421,7 +434,7 @@ $('#mGo').onclick=()=>{
   if(mt.run){mt.left=Math.max(0,(mt.end-Date.now())/1000);mt.run=false;ambStop();sessionOff();credit();render();return}
   try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
   if(mt.left<=0){mt.dur=mt.left=(+$('#mDur').value||5)*60;mt.cred=0}
-  mt.end=Date.now()+mt.left*1000;mt.run=true;sessionOn();ambStart();drawTimer();
+  mt.end=Date.now()+mt.left*1000;mt.run=true;sessionOn();ambStart();drawTimer();try{scrollTo({top:0,behavior:'smooth'})}catch(e){scrollTo(0,0)}
 };
 $('#mReset').onclick=()=>{ambStop();sessionOff();if(mt.run)mt.left=Math.max(0,(mt.end-Date.now())/1000);if(mt.dur)credit();mt={run:false,end:0,left:0,dur:0,cred:0};render()};
 $('#mDur').onchange=drawTimer;
@@ -463,11 +476,11 @@ function render(){
   const fe=d.feel||{};['pre','post'].forEach(w=>{const sel=fe[w]||[],extra=sel.filter(x=>!FEEL.includes(x));$('#feel'+(w==='pre'?'Pre':'Post')).innerHTML=[...FEEL,...extra].map(f=>`<button data-w="${w}" data-f="${esc(f)}" class="${sel.includes(f)?'on':''}" aria-pressed="${sel.includes(f)}">${esc(f)}</button>`).join('')+`<button data-other="${w}" aria-expanded="${!$('#otherRow'+(w==='pre'?'Pre':'Post')).hidden}">Other…</button>`});
   const h=new Date().getHours();$('#hello').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(S.profile.name?', '+S.profile.name:'')+(s.cur===0&&totals().f>0&&!full(d)?' · Welcome back. Every return is a rep, and your progress is still here.':' · Level '+(p.L+1));
   // duration select
-  const sel=$('#mDur'),opts=[...new Set([2,3,5,7,10,12,15,20,25,30,40,45,60,75,90,120,p.m])].sort((a,b)=>a-b);
+  const sel=$('#mDur'),opts=[...new Set([2,3,4,5,6,7,8,9,10,12,15,20,25,30,40,45,60,75,90,120,p.m])].sort((a,b)=>a-b);
   if(!mt.run&&!(mt.left>0)&&sel.dataset.t!==String(p.m)){sel.innerHTML=opts.map(m=>`<option value="${m}"${m===p.m?' selected':''}>${m} min${m===p.m?' · program':''}</option>`).join('');sel.dataset.t=p.m}
   drawTimer();
   const items=[['Presence','Meditation · '+p.m+' min',d.mDone,d.mDone?Math.round(d.med/60)+' min practiced':Math.floor((d.med||0)/60)+' of '+p.m+' min'],['Appreciation','Gratitude · 3 things',d.gDone,d.gDone?'Saved':'Not yet'],['Awareness','Journaling · '+p.j+' min',d.jDone,d.jDone?'Written':fmt(d.jSecs||0)+' of '+p.j+' min']];
-  $('#checks').innerHTML=items.map(i=>`<div class="ck${i[2]?' on':''}"><div class="dot">${i[2]?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>':''}</div><div><b>${i[0]}</b> · ${i[1]}<small>${i[3]}</small></div></div>`).join('');
+  $('#checks').innerHTML=items.map(i=>`<div class="ck${i[2]?' on':''}"><div class="dot">${i[2]?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>':''}</div><div class="ckt"><b>${i[1].split(' · ')[0]}</b><span>${i[0]}</span><small>${i[3]}</small></div></div>`).join('');
   $('#checks2').innerHTML=$('#checks').innerHTML;
   gIn.forEach((x,i)=>{if(document.activeElement!==x)x.value=(d.g&&d.g[i])||''});gState();$('#gSave').textContent=d.gDone?'Saved ✓':'Save gratitude';
   const doy=Math.floor((parse(k)-new Date(parse(k).getFullYear(),0,0))/864e5);const pre=(d.feel&&d.feel.pre)||[];drawJPrompt(pre,doy);
@@ -541,7 +554,7 @@ function ambStart(){
   amb={out,lvl,nodes,timers};
 }
 function ambStop(now){if(!amb)return;const a=amb;amb=null;a.timers.forEach(clearTimeout);const c=ac,t=c.currentTime;try{a.out.gain.cancelScheduledValues(t);a.out.gain.setValueAtTime(a.out.gain.value,t);a.out.gain.linearRampToValueAtTime(0,t+(now?.05:1.5))}catch(e){}setTimeout(()=>{a.nodes.forEach(n=>{try{n.stop()}catch(e){}});try{a.out.disconnect()}catch(e){}},now?100:1700)}
-document.querySelectorAll('.sndSel').forEach(sel=>sel.onchange=()=>{if(!S.profile)return;S.profile.sound=sel.value;if(sel.value!=='none'&&(mt.run||bp.run))phoneAudioOn();queue('profile');document.querySelectorAll('.sndSel').forEach(x=>x.value=sel.value);if(amb||mt.run||bp.run)ambStart()});
+document.querySelectorAll('.sndSel').forEach(sel=>sel.onchange=()=>{if(!S.profile)return;S.profile.sound=sel.value;if(sel.value!=='none'&&(mt.run||bp.run))phoneAudioOn();queue('profile');document.querySelectorAll('.sndSel').forEach(x=>x.value=sel.value);drawTimer();if(amb||mt.run||bp.run)ambStart()});
 document.querySelectorAll('.vol').forEach(r=>r.oninput=()=>{if(!S.profile)return;S.profile.vol=+r.value;document.querySelectorAll('.vol').forEach(x=>x.value=r.value);if(amb)amb.lvl.gain.value=+r.value;clearTimeout(r._t);r._t=setTimeout(()=>queue('profile'),600)});
 let bx='sigh',bp={run:false,t0:0,end:0,i:0,pe:0,tm:null};
 function bStep(){
@@ -582,7 +595,7 @@ function drawAttn(){
     el.innerHTML=`<h3>Your meditation focus</h3><span class="tag">${f.name}</span><p style="margin:4px 0">${f.home}</p><p style="margin:10px 0 4px"><b>Train the opposite.</b> ${f.why}</p><p style="margin:10px 0 0;font-weight:700">Your stretch: ${f.stretch} practices</p>${pList(PRAC[f.stretch])}<details><summary>Your home-base ${other} practices</summary>${pList(PRAC[other])}</details><p class="muted" style="font-size:13px">On the Train tab, the feelings you tap before each session adjust this suggestion to how your mind is right now. Inspired by Dr. Andrew Huberman's discussion of inward (interoceptive) and outward (exteroceptive) meditation, Huberman Lab episode 96.</p><button class="btn" id="aRe">Retake the check</button>`;
     $('#aRe').onclick=()=>{aRetake=true;aa=[];drawAttn()};return}
   el.innerHTML=`<h3>Your meditation focus</h3><p class="muted" style="margin:0">Meditation can point your attention <b>inward</b>, to your breath and body, or <b>outward</b>, to sounds and the space around you. Most people lean one way. Training the opposite builds balance. Five quick questions:</p>${AQ.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="opts"><button data-aq="${i}" data-a="0" class="${aa[i]===0?'on':''}">${q[1]}</button><button data-aq="${i}" data-a="1" class="${aa[i]===1?'on':''}">${q[2]}</button></div></div>`).join('')}
-  <details><summary>Optional: the heartbeat check</summary><p style="margin:6px 0">A simple way to test inward awareness. Sit still. Press Start and silently count the heartbeats you can <b>feel</b>, without touching your pulse, for 30 seconds. Then do it again with two fingers on your wrist or neck.</p><div class="hb"><button class="btn" id="hbGo">Start 30 seconds</button><b id="hbT"></b></div><div class="hb"><label>Felt <input type="number" id="hbF" min="0" max="200" inputmode="numeric"></label><label>Counted <input type="number" id="hbA" min="0" max="200" inputmode="numeric"></label></div><p id="hbR" style="margin:4px 0"></p></details>`;
+  <details><summary>Optional: the heartbeat check</summary><p style="margin:6px 0">A simple way to test inward awareness. Be still. Press Start and silently count the heartbeats you can <b>feel</b>, without touching your pulse, for 30 seconds. Then do it again with two fingers on your wrist or neck.</p><div class="hb"><button class="btn" id="hbGo">Start 30 seconds</button><b id="hbT"></b></div><div class="hb"><label>Felt <input type="number" id="hbF" min="0" max="200" inputmode="numeric"></label><label>Counted <input type="number" id="hbA" min="0" max="200" inputmode="numeric"></label></div><p id="hbR" style="margin:4px 0"></p></details>`;
   const go=$('#hbGo');go.onclick=()=>{if(hb.run)return;actxGet();hb={run:true,end:Date.now()+30000,tm:setInterval(()=>{const l=Math.ceil((hb.end-Date.now())/1000);$('#hbT').textContent=l>0?l+'s':'Stop';if(l<=0){clearInterval(hb.tm);hb.run=false;bell();go.textContent='Start again'}},200)};go.textContent='Counting…'};
   const calc=()=>{const f=+$('#hbF').value,c=+$('#hbA').value;if(!f||!c){$('#hbR').textContent='';return}const acc=Math.max(0,1-Math.abs(c-f)/c);$('#hbR').textContent=acc>=.8?'Strong inward awareness. You may lean inward, so outward practice is a good stretch.':acc>=.5?'Moderate inward awareness. Both directions are useful for you.':'Your inward sense is quieter right now, so inward practice is a good stretch.'};
   $('#hbF').oninput=calc;$('#hbA').oninput=calc;
