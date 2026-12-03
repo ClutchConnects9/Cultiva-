@@ -78,7 +78,7 @@ select{margin-left:6px}
 .ck{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 6px;border:1px solid var(--line);border-radius:16px}.ck:last-child{border:1px solid var(--line)}
 .ck.on{background:var(--plumbg);border-color:var(--plumbg)}
 .ckt b{display:block;font-size:14px}.ckt span{display:block;font-size:12px;color:var(--plum);font-weight:600}.ckt small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
-.g{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}.gf{flex:1}.gf label{display:block;font-size:14px;font-weight:600;color:var(--plum);margin:0 0 4px;line-height:1.35}
+.g{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}.gf{flex:1}.gdel{flex:none;width:36px;height:36px;margin-top:22px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--mute);font-size:18px;line-height:1}.gf label{display:block;font-size:14px;font-weight:600;color:var(--plum);margin:0 0 4px;line-height:1.35}
 .gf textarea{min-height:44px;resize:none;overflow:hidden;line-height:1.45;width:100%}
 .g span{font:400 24px/1 "Instrument Serif",serif;color:var(--plum);width:18px;margin-top:2px}
 .g input{flex:1}
@@ -232,6 +232,8 @@ body.focusing #mcard{border-color:transparent;box-shadow:none;background:transpa
       <div class="g"><span>1</span><div class="gf"><label for="g0" id="gl0"></label><textarea id="g0" rows="1" maxlength="200" placeholder="Your answer"></textarea></div></div>
       <div class="g"><span>2</span><div class="gf"><label for="g1" id="gl1"></label><textarea id="g1" rows="1" maxlength="200" placeholder="Your answer"></textarea></div></div>
       <div class="g"><span>3</span><div class="gf"><label for="g2" id="gl2"></label><textarea id="g2" rows="1" maxlength="200" placeholder="Your answer"></textarea></div></div>
+      <div id="gExtra"></div>
+      <button class="btn ghost sm" id="gAdd" type="button" style="margin:0 0 12px 28px">+ Add another</button>
       <label class="share" hidden><input type="checkbox" id="gShare"> Share one with the Circle <select id="gPick" aria-label="Which one"><option value="0">#1</option><option value="1">#2</option><option value="2">#3</option></select><select id="gAs" aria-label="Share as"><option value="anon">anonymously</option></select></label>
       <button class="btn pri" id="gSave" disabled>Save gratitude</button>
     </div>
@@ -411,7 +413,7 @@ function streaks(){
   if(ks.length){let x=parse(ks[0]);miss=0;while(x<=t){if(full(S.days[key(x)])){run++;miss=0;best=Math.max(best,run)}else if(++miss>=2)run=0;x=addD(x,1)}}
   return{cur,best:Math.max(best,cur)};
 }
-function totals(){let m=0,g=0,f=0;for(const k in S.days){const d=S.days[k];m+=(d.med||0)/60;if(d.gDone)g+=3;if(full(d))f++}return{m:Math.floor(m),g,f}}
+function totals(){let m=0,g=0,f=0;for(const k in S.days){const d=S.days[k];m+=(d.med||0)/60;if(d.gDone)g+=Math.max(3,(d.g||[]).filter(x=>x&&String(x).trim()).length);if(full(d))f++}return{m:Math.floor(m),g,f}}
 function fitness(){let s=0;const t=parse(tk());for(let i=0;i<14;i++){const x=S.days[key(addD(t,-i))];s+=full(x)?1:partial(x)?.4:0}return Math.round(s/14*100)}
 function topFeel(){const t=parse(tk()),c={};for(let i=0;i<14;i++){const f=(S.days[key(addD(t,-i))]||{}).feel;if(f)[...(f.pre||[]),...(f.post||[])].forEach(x=>c[x]=(c[x]||0)+1)}const e=Object.entries(c).sort((a,b)=>b[1]-a[1]);return[[e.length?e[0][0]:'–','Most named feeling (14 days)']]}
 function lift(){const t=parse(tk());let n=0,y=0;for(let i=0;i<14;i++){const f=(S.days[key(addD(t,-i))]||{}).feel;if(f&&f.pre&&f.post&&f.pre.length&&f.post.length){n++;const h=a=>a.filter(x=>HARD.includes(x)).length/a.length;if(h(f.post)<h(f.pre))y++}}return n?[[y+' of '+n,'Practices that eased a hard feeling']]:[]}
@@ -432,7 +434,7 @@ let mt={run:false,end:0,left:0,dur:0,cred:0},actx=null,iv=null;
 function bell(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();[528,792].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g);g.connect(actx.destination);const t=actx.currentTime+i*.05;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.25/(i+1),t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+4);o.start(t);o.stop(t+4.1)})}catch(e){}}
 function credit(){const k=tk(),d=day(k),el=mt.dur-mt.left,add=el-mt.cred;if(add>0){d.med=(d.med||0)+add;mt.cred=el}if(el>(d.maxSess||0))d.maxSess=Math.round(el);
   const was=d.mDone;d.mDone=d.med>=plan().m*60-1;queue(k);if(d.mDone&&!was)afterDone('Meditation complete');}
-function mTick(){if(!mt.run)return;mt.left=Math.max(0,(mt.end-Date.now())/1000);if(mt.left<=0){mt.run=false;ambStop();credit();bell();setTimeout(sessionOff,4500);mt.left=0;mt.dur=0;mt.cred=0;toast('Session complete. Well done.')}drawTimer()}
+function mTick(){if(!mt.run)return;mt.left=Math.max(0,(mt.end-Date.now())/1000);if(mt.left<=0){mt.run=false;ambStop();credit();bell();buzz();setTimeout(sessionOff,4500);mt.left=0;mt.dur=0;mt.cred=0;toast('Session complete. Well done.')}drawTimer()}
 function drawTimer(){
   const p=S.profile?plan():null,sel=+$('#mDur').value||5,active=mt.run||mt.left>0;
   $('#tm').textContent=fmt(active?mt.left:sel*60);
@@ -464,11 +466,17 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&jt.run){jT
 
 // ---------- gratitude ----------
 const gIn=[0,1,2].map(i=>$('#g'+i));
+function drawGExtra(d){const box=$('#gExtra');if(box.contains(document.activeElement))return;const ex=(d.g||[]).slice(3);
+  box.innerHTML=ex.map((v,i)=>`<div class="g"><span>${i+4}</span><div class="gf"><label for="gx${i}">Another thing you're grateful for</label><textarea id="gx${i}" data-gi="${i+3}" rows="1" maxlength="200" placeholder="Your answer">${esc(v||'')}</textarea></div><button class="gdel" type="button" data-del="${i+3}" aria-label="Remove gratitude ${i+4}">×</button></div>`).join('');
+  box.querySelectorAll('textarea').forEach(t=>grow(t));$('#gAdd').hidden=(d.g||[]).length>=10}
+$('#gExtra').addEventListener('input',e=>{const t=e.target.closest('textarea[data-gi]');if(!t)return;const k=tk(),d=day(k);d.g[+t.dataset.gi]=t.value;grow(t);queue(k)});
+$('#gExtra').addEventListener('click',e=>{const b=e.target.closest('button[data-del]');if(!b)return;const k=tk(),d=day(k);d.g.splice(+b.dataset.del,1);queue(k);document.activeElement.blur();drawGExtra(d)});
+$('#gAdd').onclick=()=>{const k=tk(),d=day(k);d.g=d.g||['','',''];while(d.g.length<3)d.g.push('');if(d.g.length>=10)return;d.g.push('');queue(k);document.activeElement.blur();drawGExtra(d);const ts=$('#gExtra').querySelectorAll('textarea');ts[ts.length-1].focus()};
 function grow(t){t.style.height='auto';t.style.height=Math.max(44,t.scrollHeight+2)+'px'}
 gIn.forEach((x,i)=>{x.addEventListener('input',()=>grow(x));x.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();(gIn[i+1]||$('#gSave')).focus()}})});
 function gState(){const ok=gIn.every(x=>x.value.trim());$('#gSave').disabled=!ok;return ok}
 gIn.forEach((x,i)=>x.oninput=()=>{const k=tk(),d=day(k);d.g[i]=x.value;if(d.gDone&&!x.value.trim())d.gDone=false;queue(k);gState();$('#gSave').textContent=d.gDone?'Saved ✓':'Save gratitude'});
-$('#gSave').onclick=()=>{if(!gState())return;const k=tk(),d=day(k);d.g=gIn.map(x=>x.value.trim());const was=d.gDone;d.gDone=true;queue(k);if($('#gShare').checked){const t=d.g[+$('#gPick').value]||d.g[0];pushWall({g:t,gDay:k,u:$('#gAs').value==='me'?(S.profile.username||''):''})}if(!was)afterDone('Gratitude saved');else toast('Gratitude updated');render()};
+$('#gSave').onclick=()=>{if(!gState())return;const k=tk(),d=day(k);d.g=[...gIn.map(x=>x.value.trim()),...(d.g||[]).slice(3).map(x=>(x||'').trim()).filter(x=>x)];const was=d.gDone;d.gDone=true;queue(k);if($('#gShare').checked){const t=d.g[+$('#gPick').value]||d.g[0];pushWall({g:t,gDay:k,u:$('#gAs').value==='me'?(S.profile.username||''):''})}if(!was)afterDone('Gratitude saved');else toast('Gratitude updated');render()};
 
 // ---------- celebrations ----------
 const celQ=[];
@@ -509,7 +517,7 @@ function render(){
   const items=[['Presence','Meditation · '+p.m+' min',d.mDone,d.mDone?Math.round(d.med/60)+' min practiced':Math.floor((d.med||0)/60)+' of '+p.m+' min'],['Appreciation','Gratitude · 3 things',d.gDone,d.gDone?'Saved':'Not yet'],['Awareness','Journaling · '+p.j+' min',d.jDone,d.jDone?'Written':fmt(d.jSecs||0)+' of '+p.j+' min']];
   $('#checks').innerHTML=items.map(i=>`<div class="ck${i[2]?' on':''}"><div class="dot">${i[2]?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>':''}</div><div class="ckt"><b>${i[1].split(' · ')[0]}</b><span>${i[0]}</span><small>${i[3]}</small></div></div>`).join('');
   $('#checks2').innerHTML=$('#checks').innerHTML;
-  gIn.forEach((x,i)=>{if(document.activeElement!==x)x.value=(d.g&&d.g[i])||''});gState();$('#gSave').textContent=d.gDone?'Saved ✓':'Save gratitude';
+  gIn.forEach((x,i)=>{if(document.activeElement!==x)x.value=(d.g&&d.g[i])||''});drawGExtra(d);gState();$('#gSave').textContent=d.gDone?'Saved ✓':'Save gratitude';
   const doy=Math.floor((parse(k)-new Date(parse(k).getFullYear(),0,0))/864e5);const pre=(d.feel&&d.feel.pre)||[];drawJPrompt(pre,doy);
   {const gp=GPROMPTS[(doy+gShift)%GPROMPTS.length];gIn.forEach((x,i)=>{$('#gl'+i).textContent=gp[i];grow(x)});$('#gPrompt').textContent=gShift?'Need a spark? Try these:':'Three things you\'re grateful for today.'}
   if(document.activeElement!==$('#jTxt'))$('#jTxt').value=d.j||'';drawJ();
@@ -541,6 +549,7 @@ function phoneAudioOn(){
   try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
   try{if(!unlockEl){unlockEl=new Audio(silentWavUrl());unlockEl.loop=true;unlockEl.setAttribute('playsinline','');unlockEl.volume=0.01}unlockEl.play().catch(()=>{})}catch(e){}
   try{actxGet()}catch(e){}}
+function buzz(){try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
 function phoneAudioOff(){try{unlockEl&&unlockEl.pause()}catch(e){}}
 async function wakeOn(){try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}}
 function wakeOff(){try{wl&&wl.release()}catch(e){}wl=null}
@@ -598,7 +607,7 @@ function bFinish(done){
   if(secs>=20){d.breath=(d.breath||0)+secs;queue(k)}
   const o=$('#orb');o.style.transitionDuration='1.2s';o.style.transform='scale(.45)';
   $('#pLbl').textContent=done?'Well done':'Ready';$('#pCnt').textContent='';$('#bGo').textContent='Begin';
-  if(done)toast('Breathwork complete');
+  if(done){toast('Breathwork complete');buzz()}
 }
 $('#bGo').onclick=()=>{if(bp.run){bFinish(false);return}bp={run:true,t0:Date.now(),end:Date.now()+(+$('#bMin').value)*60000,i:0,pe:0,tm:null};$('#bGo').textContent='Stop';sessionOn();ambStart();bStep()};
 setInterval(()=>{if(bp.run){$('#pCnt').textContent=Math.max(1,Math.ceil((bp.pe-Date.now())/1000))+' · '+fmt((bp.end-Date.now())/1000)+' left'}},200);
