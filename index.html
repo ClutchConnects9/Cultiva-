@@ -83,7 +83,7 @@ select{margin-left:6px}
 .g span{font:400 24px/1 "Instrument Serif",serif;color:var(--plum);width:18px;margin-top:2px}
 .g input{flex:1}
 .prompt{color:var(--mute);font-style:italic;margin:0 0 10px}
-.jbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.jbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 .jbar b{font-variant-numeric:tabular-nums}
 textarea{width:100%;min-height:180px;resize:vertical;line-height:1.6}
 textarea:disabled{opacity:.6}
@@ -172,8 +172,8 @@ body.focusing .tabs,body.focusing .pills,body.focusing #v-today>.card:not(#mcard
 body.focusing #mcard{border-color:transparent;box-shadow:none;background:transparent;margin-top:6vh}body.focusing #intentShow{font-size:19px;margin:8px 0 16px}
 .focusHint{display:none}body.focusing .focusHint{display:block;text-align:center;color:var(--mute);font-size:13px;margin-top:6px}
 .btn.sm{min-height:40px;padding:0 12px;font-size:14px;flex:none}
-.cel{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);padding:20px;animation:celIn .35s ease-out}
-.cel[hidden]{display:none}.celbox{text-align:center;max-width:340px}.celbox h2{font-size:34px;color:var(--plum);margin:18px 0 6px}.celbox p{margin:0 0 18px;color:var(--mute)}
+.cel{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;overflow-y:auto;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);padding:20px;animation:celIn .35s ease-out}
+.cel[hidden]{display:none}.celbox{text-align:center;max-width:340px;margin:auto}.celbox h2{font-size:34px;color:var(--plum);margin:18px 0 6px}.celbox p{margin:0 0 18px;color:var(--mute)}
 .celart{width:180px;height:180px;margin:0 auto;position:relative}.celart svg{width:100%;height:100%;overflow:visible}
 .cel .pop{transform-origin:100px 100px;animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
 .cel .draw{stroke-dasharray:1.05 1;stroke-dashoffset:1.05;animation:draw .7s ease-out forwards}
@@ -242,8 +242,9 @@ body.focusing #mcard{border-color:transparent;box-shadow:none;background:transpa
       <div class="ctitle"><h3>Awareness</h3><span class="muted">Journaling</span></div>
       <div class="chips jmodes" id="jModes" style="margin:0 0 10px"></div>
       <div class="prow"><p class="prompt" id="prompt" style="margin:0"></p><button class="btn ghost sm" id="jShuf" aria-label="Shuffle journal prompt">Shuffle prompt</button></div>
-      <div class="jbar"><b id="jt">0:00 / 5:00</b><button class="btn" id="jGo">Start writing</button></div>
-      <textarea id="jTxt" disabled placeholder="Press Start writing when you're ready. Write freely. This space is yours and no one else reads it."></textarea>
+      <div class="jbar"><b id="jt">0:00</b><span style="display:flex;gap:8px;align-items:center"><select id="jDur" aria-label="Suggested journaling time for today" style="min-height:40px;font-size:14px"></select><button class="btn sm" id="jGo">Start</button></span></div>
+      <p class="muted" style="font-size:13px;margin:-4px 0 8px">Done when you've written a few sentences or reached your suggested time, whichever comes first.</p>
+      <textarea id="jTxt" disabled placeholder="Start typing whenever you're ready. The clock starts on its own. This space is yours, and no one else reads it."></textarea>
     </div>
 
     <div class="card" id="afterCard" hidden><h3>After practice</h3><p class="muted" style="margin:0 0 6px">How do you feel now? Noticing the shift is part of the practice.</p><div class="chips" id="feelPost"></div><div class="hb otherRow" id="otherRowPost" hidden><input type="text" id="otherPost" maxlength="24" placeholder="Name it in your own words" style="flex:1;min-width:0"><button class="btn" data-add="post">Add</button></div></div>
@@ -321,9 +322,10 @@ body.focusing #mcard{border-color:transparent;box-shadow:none;background:transpa
     <h2>Welcome to Cultiva</h2>
     <p class="muted"><b>Mindful Discipline</b> means developing consistency, self-awareness and the ability to intentionally show up for yourself. Set up your <b>Mindful Reps</b> below. One promise: <b>discipline without punishment</b>. Missing a day never erases your progress. Start where you honestly are: the program grows only as you prove you can hold it.</p>
     <div class="fld"><label for="fName">Your name</label><input type="text" id="fName" maxlength="40" placeholder="First name"></div>
-    <div class="fld"><label for="fUser">Username <span style="font-weight:400;color:var(--mute)">(optional)</span></label><input type="text" id="fUser" maxlength="20" placeholder="e.g. stillwater_22" autocapitalize="off" autocomplete="off" spellcheck="false"><small>Letters, numbers and underscores. Only shown if you choose it when sharing with the Circle.</small></div>
+    <div class="fld"><label for="fUser">Username <span style="font-weight:400;color:var(--mute)">(optional)</span></label><input type="text" id="fUser" maxlength="20" placeholder="e.g. stillwater_22" autocapitalize="off" autocomplete="off" spellcheck="false"><small>Letters, numbers and underscores. Only shown if you choose it when sharing with the Circle.</small>
+      <label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-weight:400;cursor:pointer"><input type="checkbox" id="fShare" style="width:20px;height:20px;margin-top:2px;flex:none"><span>Let the creator know it's me <span class="muted">(shares only your username, once)</span></span></label><small id="fShareHint" class="muted" hidden>Add a username above to use this.</small></div>
     <div class="fld"><label>Meditation (minutes)</label><div class="pair"><div><input type="number" id="fMs" min="2" max="120" value="5"><small>Start at · 2–120</small></div><div><input type="number" id="fMg" min="2" max="120" value="30"><small>Grow to · up to 120</small></div></div></div>
-    <div class="fld"><label>Journaling (minutes)</label><div class="pair"><div><input type="number" id="fJs" min="3" max="60" value="5"><small>Start at</small></div><div><input type="number" id="fJg" min="3" max="60" value="10"><small>Grow to · +1 per level</small></div></div></div>
+    <div class="fld"><label>Journaling (minutes)</label><div class="pair"><div><select id="fJs" style="width:100%"><option value="1">1 min</option><option value="2">2 min</option><option value="3" selected>3 min</option><option value="4">4 min</option><option value="5">5 min</option><option value="6">6 min</option><option value="7">7 min</option><option value="8">8 min</option><option value="9">9 min</option><option value="10">10 min</option><option value="12">12 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="25">25 min</option><option value="30">30 min</option></select><small>Start at</small></div><div><select id="fJg" style="width:100%"><option value="1">1 min</option><option value="2">2 min</option><option value="3">3 min</option><option value="4">4 min</option><option value="5">5 min</option><option value="6">6 min</option><option value="7">7 min</option><option value="8">8 min</option><option value="9">9 min</option><option value="10" selected>10 min</option><option value="12">12 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="25">25 min</option><option value="30">30 min</option></select><small>Grow to · +1 per level</small></div></div></div>
     <div class="fld"><label>Pace</label><div class="pace">
       <label><input type="radio" name="pace" value="gentle">Gentle<small>+10% a level</small></label>
       <label><input type="radio" name="pace" value="steady" checked>Steady<small>+20% a level</small></label>
@@ -334,6 +336,14 @@ body.focusing #mcard{border-color:transparent;box-shadow:none;background:transpa
   </form>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<div class="cel" id="askShare" hidden role="dialog" aria-modal="true" aria-labelledby="askT"><div class="celbox" style="text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px">
+  <h2 id="askT" style="margin-top:0">A quick privacy update</h2>
+  <p style="color:var(--ink);margin:0 0 8px">We updated <a href="privacy.html#privacy" target="_blank" rel="noopener" style="color:var(--plum)">Privacy &amp; Care</a>. Here's what changed:</p>
+  <ul style="margin:0 0 10px;padding-left:20px;color:var(--ink)"><li>When someone new sets up Cultiva, the app sends the creator one anonymous notice ("Someone new just started Cultiva"). No name, no entries.</li><li>You can <b>choose</b> to share your username with the creator, one time. Cultiva is in beta, and it helps to know who's trying it.</li><li>Your journal, gratitude, feelings and progress still never leave your device.</li></ul>
+  <p style="color:var(--ink);margin:0 0 12px"><b>Would you like to share your username?</b> It's your choice, and either answer is completely fine.</p>
+  <label for="askUser" style="font-weight:600;display:block;margin-bottom:6px">Username</label><input type="text" id="askUser" maxlength="20" placeholder="e.g. stillwater_22" autocapitalize="off" autocomplete="off" spellcheck="false" style="width:100%">
+  <small id="askHint" class="muted" style="display:block;margin-top:4px">Letters, numbers and underscores.</small>
+  <div class="row" style="justify-content:flex-start;margin-top:14px"><button class="btn pri" id="askYes">Share my username</button><button class="btn" id="askNo">No, keep me anonymous</button></div></div></div>
 <div class="cel" id="cel" hidden role="dialog" aria-modal="true" aria-labelledby="celT"><div class="celbox"><div class="celart" id="celArt"></div><h2 id="celT"></h2><p id="celS"></p><div class="row"><button class="btn pri" id="celOk">Continue</button><button class="btn ghost" id="celGo" hidden>See badges</button></div></div></div>
 
 <script>
@@ -455,13 +465,20 @@ $('#mDur').onchange=drawTimer;
 // ---------- journal ----------
 let jt={run:false,last:0};
 function jTick(){if(!jt.run)return;const k=tk(),d=day(k),now=Date.now();d.jSecs=(d.jSecs||0)+(now-jt.last)/1000;jt.last=now;jMaybeDone();drawJ()}
-function jMaybeDone(){const k=tk(),d=day(k);if(!d.jDone&&d.jSecs>=plan().j*60&&d.j.trim().length>=10){d.jDone=true;jt.run=false;queue(k);afterDone('Journal time met — keep writing if it\'s flowing')}}
-function drawJ(){const p=plan(),d=S.days[tk()]||{jSecs:0,jDone:false};
-  $('#jt').textContent=fmt(Math.min(d.jSecs,p.j*60))+' / '+fmt(p.j*60)+(d.jDone?' ✓':'');
-  $('#jGo').textContent=d.jDone?'Done':jt.run?'Pause':d.jSecs>0?'Resume':'Start writing';$('#jGo').disabled=!!d.jDone;
-  $('#jTxt').disabled=!(jt.run||d.jDone);}
+const JOPTS=[1,2,3,4,5,6,7,8,9,10,12,15,20,25,30];
+function setSel(sel,v){v=+v;if(![...sel.options].some(o=>+o.value===v)){const o=document.createElement('option');o.value=v;o.textContent=v+' min';sel.appendChild(o);[...sel.options].sort((a,b)=>a.value-b.value).forEach(x=>sel.appendChild(x))}sel.value=String(v)}
+function jTarget(){const d=S.days[tk()];return (d&&d.jTarget)||plan().j}
+function drawJDur(){const sel=$('#jDur'),pj=plan().j,cur=jTarget(),key=pj+':'+cur;if(sel.dataset.k===key||document.activeElement===sel)return;
+  sel.innerHTML=[...new Set([...JOPTS,pj])].sort((a,b)=>a-b).map(v=>`<option value="${v}"${v===cur?' selected':''}>${v} min${v===pj?' · program':''}</option>`).join('');sel.dataset.k=key}
+$('#jDur').onchange=()=>{const k=tk(),d=day(k),v=+$('#jDur').value;d.jTarget=v===plan().j?0:v;queue(k);jMaybeDone();render()};
+function wc(t){return (String(t||'').trim().match(/\S+/g)||[]).length}
+function jMaybeDone(){const k=tk(),d=day(k);if(!d.jDone&&(wc(d.j)>=40||(d.jSecs>=jTarget()*60&&d.j.trim().length>=10))){d.jDone=true;queue(k);afterDone('Journal complete. Keep writing if it\'s flowing.')}}
+function drawJ(){const p=plan(),d=S.days[tk()]||{jSecs:0,jDone:false};drawJDur();
+  $('#jt').textContent=fmt(d.jSecs)+' · suggested '+jTarget()+' min'+(d.jDone?' · done ✓':'');
+  $('#jGo').textContent=jt.run?'Pause':d.jSecs>0?'Resume':'Start';$('#jGo').hidden=!!d.jDone&&!jt.run;
+  $('#jTxt').disabled=false;}
 $('#jGo').onclick=()=>{if(jt.run){jTick();jt.run=false;queue(tk())}else{jt.run=true;jt.last=Date.now();setTimeout(()=>$('#jTxt').focus(),0)}drawJ()};
-$('#jTxt').oninput=e=>{const k=tk();day(k).j=e.target.value;if(curJMode!=='own'){const dd=day(k),pr=$('#prompt').textContent;dd.jPrompts=dd.jPrompts||[];if(pr&&!dd.jPrompts.includes(pr)){dd.jPrompts.push(pr);if(dd.jPrompts.length>3)dd.jPrompts.shift()}}if(curJMode==='long')day(k).jLong=true;queue(k);jMaybeDone()};
+$('#jTxt').oninput=e=>{const k=tk();day(k).j=e.target.value;if(!jt.run){jt.run=true;jt.last=Date.now();drawJ()}if(curJMode!=='own'){const dd=day(k),pr=$('#prompt').textContent;dd.jPrompts=dd.jPrompts||[];if(pr&&!dd.jPrompts.includes(pr)){dd.jPrompts.push(pr);if(dd.jPrompts.length>3)dd.jPrompts.shift()}}if(curJMode==='long')day(k).jLong=true;queue(k);jMaybeDone()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&jt.run){jTick();jt.run=false;queue(tk());drawJ()}if(!document.hidden)mTick()});
 
 // ---------- gratitude ----------
@@ -514,7 +531,7 @@ function render(){
   const sel=$('#mDur'),opts=[...new Set([2,3,4,5,6,7,8,9,10,12,15,20,25,30,40,45,60,75,90,120,p.m])].sort((a,b)=>a-b);
   if(!mt.run&&!(mt.left>0)&&sel.dataset.t!==String(p.m)){sel.innerHTML=opts.map(m=>`<option value="${m}"${m===p.m?' selected':''}>${m} min${m===p.m?' · program':''}</option>`).join('');sel.dataset.t=p.m}
   drawTimer();
-  const items=[['Presence','Meditation · '+p.m+' min',d.mDone,d.mDone?Math.round(d.med/60)+' min practiced':Math.floor((d.med||0)/60)+' of '+p.m+' min'],['Appreciation','Gratitude · 3 things',d.gDone,d.gDone?'Saved':'Not yet'],['Awareness','Journaling · '+p.j+' min',d.jDone,d.jDone?'Written':fmt(d.jSecs||0)+' of '+p.j+' min']];
+  const items=[['Presence','Meditation · '+p.m+' min',d.mDone,d.mDone?Math.round(d.med/60)+' min practiced':Math.floor((d.med||0)/60)+' of '+p.m+' min'],['Appreciation','Gratitude · 3 things',d.gDone,d.gDone?'Saved':'Not yet'],['Awareness','Journaling · '+jTarget()+' min',d.jDone,d.jDone?'Written':'Suggested '+jTarget()+' min']];
   $('#checks').innerHTML=items.map(i=>`<div class="ck${i[2]?' on':''}"><div class="dot">${i[2]?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>':''}</div><div class="ckt"><b>${i[1].split(' · ')[0]}</b><span>${i[0]}</span><small>${i[3]}</small></div></div>`).join('');
   $('#checks2').innerHTML=$('#checks').innerHTML;
   gIn.forEach((x,i)=>{if(document.activeElement!==x)x.value=(d.g&&d.g[i])||''});drawGExtra(d);gState();$('#gSave').textContent=d.gDone?'Saved ✓':'Save gratitude';
@@ -717,17 +734,32 @@ window.addEventListener('hashchange',routeHash);setTimeout(routeHash,0);
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('.tabs button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','page');['today','practice','plan','badges'].forEach(v=>$('#v-'+v).hidden=v!==view);scrollTo(0,0)});
 
 // ---------- setup ----------
-function openSheet(first){
+function openSheet(first){setTimeout(()=>{try{shareSync()}catch(e){}},0);
   const p=S.profile;$('#sheet').hidden=false;$('#cancel').hidden=first;$('#restartF').hidden=first;
-  if(p){$('#fName').value=p.name||'';$('#fUser').value=p.username||'';$('#fMs').value=p.mStart;$('#fMg').value=p.mGoal;$('#fJs').value=p.jStart;$('#fJg').value=p.jGoal;document.querySelector(`input[name=pace][value=${p.pace}]`).checked=true}
+  if(p){$('#fName').value=p.name||'';$('#fShare').checked=!!p.shareName;$('#fUser').value=p.username||'';$('#fMs').value=p.mStart;$('#fMg').value=p.mGoal;setSel($('#fJs'),p.jStart);setSel($('#fJg'),p.jGoal);document.querySelector(`input[name=pace][value=${p.pace}]`).checked=true}
 }
+const shareSync=()=>{const has=!!$('#fUser').value.trim().replace(/[^A-Za-z0-9_]/g,'');$('#fShare').disabled=!has;$('#fShareHint').hidden=has;if(!has)$('#fShare').checked=false};$('#fUser').addEventListener('input',shareSync);
 $('#editPlan').onclick=()=>openSheet(false);
 $('#cancel').onclick=()=>$('#sheet').hidden=true;
 $('#setup').onsubmit=e=>{
-  e.preventDefault();const old=S.profile;const ms=clamp($('#fMs').value,2,120),js=clamp($('#fJs').value,3,60);
-  S.profile={name:$('#fName').value.trim().slice(0,40),username:$('#fUser').value.trim().replace(/^@/,'').replace(/[^A-Za-z0-9_]/g,'').slice(0,20),mStart:ms,mGoal:Math.max(ms,clamp($('#fMg').value,2,120)),jStart:js,jGoal:Math.max(js,clamp($('#fJg').value,3,60)),pace:(document.querySelector('input[name=pace]:checked')||{}).value||'steady',startDate:old&&!$('#fRestart').checked?old.startDate:tk(),badges:old&&old.badges||[]};
-  $('#fRestart').checked=false;$('#sheet').hidden=true;queue('profile');checkBadges(true);render();toast(old?'Program updated':'Program set. Begin when ready.');
+  e.preventDefault();const old=S.profile;const ms=clamp($('#fMs').value,2,120),js=clamp($('#fJs').value,1,60);
+  S.profile=Object.assign({},old||{},{name:$('#fName').value.trim().slice(0,40),username:$('#fUser').value.trim().replace(/^@/,'').replace(/[^A-Za-z0-9_]/g,'').slice(0,20),mStart:ms,mGoal:Math.max(ms,clamp($('#fMg').value,2,120)),jStart:js,jGoal:Math.max(js,clamp($('#fJg').value,1,60)),pace:(document.querySelector('input[name=pace]:checked')||{}).value||'steady',startDate:old&&!$('#fRestart').checked?old.startDate:tk(),badges:old&&old.badges||[]});
+  S.profile.askedShare=true;
+  {const u=S.profile.username,share=!!u&&$('#fShare').checked;S.profile.shareName=share;
+   if(!old){pingNew(share?u:'');if(share)S.profile.introSent=true}
+   else if(share&&!old.introSent){pingHello(u);S.profile.introSent=true}}
+  $('#fRestart').checked=false;$('#sheet').hidden=true;queue('profile');checkBadges(true);render();toast(old?'Program updated':'Program set. Begin when ready.');;
 };
+// ---------- anonymous "someone new started" notice (no personal data) ----------
+const NOTIFY_TOPIC='cultiva-27114bac3e58a042dfc7';
+function ntfy(msg){try{if(!/^https?:/.test(location.protocol))return;fetch('https://ntfy.sh/'+NOTIFY_TOPIC,{method:'POST',body:msg}).catch(()=>{})}catch(e){}}
+function pingNew(u){ntfy(u?'@'+u+' just started Cultiva 🌱':'Someone new just started Cultiva 🌱')}
+function pingHello(u){ntfy('@'+u+' says hi from Cultiva 👋')}
+function maybeAskShare(){const p=S.profile;if(!p||p.askedShare||p.introSent||!$('#cel').hidden||document.body.classList.contains('focusing')||!$('#sheet').hidden)return;$('#askUser').value=p.username||'';$('#askShare').hidden=false}
+function closeAsk(){$('#askShare').hidden=true;S.profile.askedShare=true;queue('profile')}
+$('#askNo').onclick=closeAsk;
+$('#askYes').onclick=()=>{const u=$('#askUser').value.trim().replace(/^@/,'').replace(/[^A-Za-z0-9_]/g,'').slice(0,20);if(!u){$('#askHint').textContent='Add a username first, or choose "No, keep me anonymous."';$('#askUser').focus();return}
+  S.profile.username=u;S.profile.shareName=true;S.profile.introSent=true;pingHello(u);closeAsk();render();toast('Thanks! Your username was shared, one time.')};
 // ---------- calendar reminder ----------
 const APPURL=/^https?:/.test(location.protocol)?location.origin+'/':'https://cultiva-s1md.onrender.com/';
 const REM_T='Cultiva: your Inner Practice',REM_D='Presence, Awareness, Appreciation. A few minutes is enough. Missed a day? No punishment, just begin again.';
@@ -762,7 +794,7 @@ $('#wipe').onclick=()=>{if(!wipeArm){wipeArm=true;$('#wipe').textContent='Tap ag
 $('#copyJ').onclick=async()=>{const txt=Object.keys(S.days).sort().filter(k=>S.days[k].j||S.days[k].gDone||S.days[k].intention).map(k=>{const d=S.days[k];return k+(d.intention?'\nIntention: '+d.intention:'')+'\nGrateful for: '+(d.g||[]).filter(x=>x).join('; ')+((d.jPrompts||[]).length?'\nPrompt: '+d.jPrompts.join(' / '):'')+'\n'+(d.j||'')}).join('\n\n---\n\n');try{await navigator.clipboard.writeText(txt||'(empty)');toast('Journal copied')}catch(err){toast('Copy was blocked here')}};
 
 setInterval(()=>{mTick();jTick();if(tk()!==curDay){curDay=tk();sel=curDay;render()}},250);
-loadLocal();checkBadges(true);render();
+loadLocal();checkBadges(true);render();setTimeout(maybeAskShare,1500);
 
 }
 </script>
