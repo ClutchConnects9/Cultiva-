@@ -485,10 +485,10 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&jt.run){jT
 const gIn=[0,1,2].map(i=>$('#g'+i));
 function drawGExtra(d){const box=$('#gExtra');if(box.contains(document.activeElement))return;const ex=(d.g||[]).slice(3);
   box.innerHTML=ex.map((v,i)=>`<div class="g"><span>${i+4}</span><div class="gf"><label for="gx${i}">Another thing you're grateful for</label><textarea id="gx${i}" data-gi="${i+3}" rows="1" maxlength="200" placeholder="Your answer">${esc(v||'')}</textarea></div><button class="gdel" type="button" data-del="${i+3}" aria-label="Remove gratitude ${i+4}">×</button></div>`).join('');
-  box.querySelectorAll('textarea').forEach(t=>grow(t));$('#gAdd').hidden=(d.g||[]).length>=10}
+  box.querySelectorAll('textarea').forEach(t=>grow(t));$('#gAdd').hidden=(d.g||[]).length>=20}
 $('#gExtra').addEventListener('input',e=>{const t=e.target.closest('textarea[data-gi]');if(!t)return;const k=tk(),d=day(k);d.g[+t.dataset.gi]=t.value;grow(t);queue(k)});
 $('#gExtra').addEventListener('click',e=>{const b=e.target.closest('button[data-del]');if(!b)return;const k=tk(),d=day(k);d.g.splice(+b.dataset.del,1);queue(k);document.activeElement.blur();drawGExtra(d)});
-$('#gAdd').onclick=()=>{const k=tk(),d=day(k);d.g=d.g||['','',''];while(d.g.length<3)d.g.push('');if(d.g.length>=10)return;d.g.push('');queue(k);document.activeElement.blur();drawGExtra(d);const ts=$('#gExtra').querySelectorAll('textarea');ts[ts.length-1].focus()};
+$('#gAdd').onclick=()=>{const k=tk(),d=day(k);d.g=d.g||['','',''];while(d.g.length<3)d.g.push('');if(d.g.length>=20)return;d.g.push('');queue(k);document.activeElement.blur();drawGExtra(d);const ts=$('#gExtra').querySelectorAll('textarea');ts[ts.length-1].focus()};
 function grow(t){t.style.height='auto';t.style.height=Math.max(44,t.scrollHeight+2)+'px'}
 gIn.forEach((x,i)=>{x.addEventListener('input',()=>grow(x));x.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();(gIn[i+1]||$('#gSave')).focus()}})});
 function gState(){const ok=gIn.every(x=>x.value.trim());$('#gSave').disabled=!ok;return ok}
