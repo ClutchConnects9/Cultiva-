@@ -244,6 +244,7 @@ body.focusing #mcard{border-color:transparent;box-shadow:none;background:transpa
       <div class="prow"><p class="prompt" id="prompt" style="margin:0"></p><button class="btn ghost sm" id="jShuf" aria-label="Shuffle journal prompt">Shuffle prompt</button></div>
       <div class="jbar"><b id="jt">0:00</b><span style="display:flex;gap:8px;align-items:center"><select id="jDur" aria-label="Suggested journaling time for today" style="min-height:40px;font-size:14px"></select><button class="btn sm" id="jGo">Start</button></span></div>
       <p class="muted" style="font-size:13px;margin:-4px 0 8px">Two or three honest sentences is enough. Or keep writing until your suggested time. Whichever comes first, journaling is done.</p>
+      <label style="display:flex;gap:10px;align-items:center;margin:0 0 10px;font-size:14px;cursor:pointer"><input type="checkbox" id="jPaper" style="width:20px;height:20px;flex:none"> I'm writing in a paper journal today</label>
       <textarea id="jTxt" disabled placeholder="Start typing whenever you're ready. The clock starts on its own. This space is yours, and no one else reads it."></textarea>
     </div>
 
@@ -321,6 +322,16 @@ body.focusing #mcard{border-color:transparent;box-shadow:none;background:transpa
   <form id="setup">
     <h2>Welcome to Cultiva</h2>
     <p class="muted"><b>Mindful Discipline</b> means developing consistency, self-awareness and the ability to intentionally show up for yourself. Set up your <b>Mindful Reps</b> below. One promise: <b>discipline without punishment</b>. Missing a day never erases your progress. Start where you honestly are: the program grows only as you prove you can hold it.</p>
+    <div class="card" id="suRestore" style="margin:14px 0 4px;padding:14px;background:var(--plumbg);border-color:var(--plumbg)">
+      <b>Moving from another device?</b>
+      <p class="muted" style="margin:4px 0 10px;font-size:14px">Restore your backup to pick up right where you left off, and skip setup.</p>
+      <div class="row" style="justify-content:flex-start"><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer;background:var(--card)">Restore from file<input type="file" id="suFile" accept=".json,application/json,text/plain" hidden></label></div>
+      <textarea id="suCode" placeholder="Or paste your backup code here" style="min-height:70px;margin-top:10px;background:var(--card)"></textarea>
+      <div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn" type="button" id="suGo" disabled style="background:var(--card)">Restore from code</button></div>
+      <p id="suMsg" style="margin:8px 0 0;font-size:14px"></p>
+      <p class="muted" style="margin:10px 0 0;font-size:13px">To make a backup on your old device: open Cultiva there, go to <b>Reps</b>, then <b>Your data</b>, then <b>Save backup file</b> or <b>Copy backup code</b>.</p>
+    </div>
+    <p class="muted" style="margin:10px 0 0;font-size:14px" id="suNew">New here? Set up your program below.</p>
     <div class="fld"><label for="fName">Your name</label><input type="text" id="fName" maxlength="40" placeholder="First name"></div>
     <div class="fld"><label for="fUser">Username <span style="font-weight:400;color:var(--mute)">(optional)</span></label><input type="text" id="fUser" maxlength="20" placeholder="e.g. stillwater_22" autocapitalize="off" autocomplete="off" spellcheck="false"><small>Letters, numbers and underscores. Only shown if you choose it when sharing with the Circle.</small>
       <label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-weight:400;cursor:pointer"><input type="checkbox" id="fShare" style="width:20px;height:20px;margin-top:2px;flex:none"><span>Let the creator know it's me <span class="muted">(shares only your username, once)</span></span></label><small id="fShareHint" class="muted" hidden>Add a username above to use this.</small></div>
@@ -464,22 +475,25 @@ $('#mDur').onchange=drawTimer;
 
 // ---------- journal ----------
 let jt={run:false,last:0};
-function jTick(){if(!jt.run)return;const k=tk(),d=day(k),now=Date.now();d.jSecs=(d.jSecs||0)+(now-jt.last)/1000;jt.last=now;jMaybeDone();drawJ()}
+function jTick(){if(!jt.run)return;const k=tk(),d=day(k),now=Date.now();d.jSecs=(d.jSecs||0)+Math.min(now-jt.last,1800000)/1000;jt.last=now;jMaybeDone();drawJ()}
+function jStart(){if(jt.run)return;jt.run=true;jt.last=Date.now();wakeOn();drawJ()}
+function jStop(){if(!jt.run)return;jTick();jt.run=false;queue(tk());if(!mt.run&&!bp.run)wakeOff();drawJ()}
 const JOPTS=[1,2,3,4,5,6,7,8,9,10,12,15,20,25,30];
 function setSel(sel,v){v=+v;if(![...sel.options].some(o=>+o.value===v)){const o=document.createElement('option');o.value=v;o.textContent=v+' min';sel.appendChild(o);[...sel.options].sort((a,b)=>a.value-b.value).forEach(x=>sel.appendChild(x))}sel.value=String(v)}
 function jTarget(){const d=S.days[tk()];return (d&&d.jTarget)||plan().j}
 function drawJDur(){const sel=$('#jDur'),pj=plan().j,cur=jTarget(),key=pj+':'+cur;if(sel.dataset.k===key||document.activeElement===sel)return;
   sel.innerHTML=[...new Set([...JOPTS,pj])].sort((a,b)=>a-b).map(v=>`<option value="${v}"${v===cur?' selected':''}>${v} min${v===pj?' · program':''}</option>`).join('');sel.dataset.k=key}
+$('#jPaper').onchange=()=>{const k=tk(),d=day(k);d.paper=$('#jPaper').checked;queue(k);drawJ();if(d.paper)toast('Press Start when you begin writing. The screen stays on while the clock runs.')};
 $('#jDur').onchange=()=>{const k=tk(),d=day(k),v=+$('#jDur').value;d.jTarget=v===plan().j?0:v;queue(k);jMaybeDone();render()};
 function wc(t){return (String(t||'').trim().match(/\S+/g)||[]).length}
-function jMaybeDone(){const k=tk(),d=day(k);if(!d.jDone&&(wc(d.j)>=40||(d.jSecs>=jTarget()*60&&d.j.trim().length>=10))){d.jDone=true;queue(k);afterDone('Journal complete. Keep writing if it\'s flowing.')}}
-function drawJ(){const p=plan(),d=S.days[tk()]||{jSecs:0,jDone:false};drawJDur();
+function jMaybeDone(){const k=tk(),d=day(k);if(!d.jDone&&(wc(d.j)>=40||(d.jSecs>=jTarget()*60&&(d.paper||d.j.trim().length>=10)))){d.jDone=true;jStop();queue(k);afterDone('Journal complete. Keep writing if it\'s flowing.')}}
+function drawJ(){const p=plan(),d=S.days[tk()]||{jSecs:0,jDone:false};drawJDur();$('#jPaper').checked=!!d.paper;$('#jTxt').placeholder=d.paper?'Optional: jot a word or two about what you wrote on paper.':'Start typing whenever you\'re ready. The clock starts on its own. This space is yours, and no one else reads it.';$('#jTxt').style.minHeight=d.paper?'80px':'';
   $('#jt').textContent=fmt(d.jSecs)+' · suggested '+jTarget()+' min'+(d.jDone?' · done ✓':'');
   $('#jGo').textContent=jt.run?'Pause':d.jSecs>0?'Resume':'Start';$('#jGo').hidden=!!d.jDone&&!jt.run;
   $('#jTxt').disabled=false;}
-$('#jGo').onclick=()=>{if(jt.run){jTick();jt.run=false;queue(tk())}else{jt.run=true;jt.last=Date.now();setTimeout(()=>$('#jTxt').focus(),0)}drawJ()};
-$('#jTxt').oninput=e=>{const k=tk();day(k).j=e.target.value;if(!jt.run){jt.run=true;jt.last=Date.now();drawJ()}if(curJMode!=='own'){const dd=day(k),pr=$('#prompt').textContent;dd.jPrompts=dd.jPrompts||[];if(pr&&!dd.jPrompts.includes(pr)){dd.jPrompts.push(pr);if(dd.jPrompts.length>3)dd.jPrompts.shift()}}if(curJMode==='long')day(k).jLong=true;queue(k);jMaybeDone()};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&jt.run){jTick();jt.run=false;queue(tk());drawJ()}if(!document.hidden)mTick()});
+$('#jGo').onclick=()=>{if(jt.run)jStop();else{jStart();if(!day(tk()).paper)setTimeout(()=>$('#jTxt').focus(),0)}};
+$('#jTxt').oninput=e=>{const k=tk();day(k).j=e.target.value;if(!jt.run&&!day(k).jDone)jStart();if(curJMode!=='own'){const dd=day(k),pr=$('#prompt').textContent;dd.jPrompts=dd.jPrompts||[];if(pr&&!dd.jPrompts.includes(pr)){dd.jPrompts.push(pr);if(dd.jPrompts.length>3)dd.jPrompts.shift()}}if(curJMode==='long')day(k).jLong=true;queue(k);jMaybeDone()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&jt.run){jTick();queue(tk())}if(!document.hidden){mTick();jTick()}});
 
 // ---------- gratitude ----------
 const gIn=[0,1,2].map(i=>$('#g'+i));
@@ -570,7 +584,7 @@ function buzz(){try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e)
 function phoneAudioOff(){try{unlockEl&&unlockEl.pause()}catch(e){}}
 async function wakeOn(){try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}}
 function wakeOff(){try{wl&&wl.release()}catch(e){}wl=null}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(mt.run||bp.run))wakeOn()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(mt.run||bp.run||jt.run))wakeOn()});
 function sessionOn(){if(soundSel()!=='none')phoneAudioOn();wakeOn()}
 function sessionOff(){phoneAudioOff();wakeOff()}
 // ---------- ambient sound (generated live, no files) ----------
@@ -740,7 +754,7 @@ window.addEventListener('hashchange',routeHash);setTimeout(routeHash,0);
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('.tabs button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','page');['today','practice','plan','badges'].forEach(v=>$('#v-'+v).hidden=v!==view);scrollTo(0,0)});
 
 // ---------- setup ----------
-function openSheet(first){setTimeout(()=>{try{shareSync()}catch(e){}},0);
+function openSheet(first){setTimeout(()=>{try{shareSync()}catch(e){}},0);$('#suRestore').hidden=!first;$('#suNew').hidden=!first;
   const p=S.profile;$('#sheet').hidden=false;$('#cancel').hidden=first;$('#restartF').hidden=first;
   if(p){$('#fName').value=p.name||'';$('#fShare').checked=!!p.shareName;$('#fUser').value=p.username||'';$('#fMs').value=p.mStart;$('#fMg').value=p.mGoal;setSel($('#fJs'),p.jStart);setSel($('#fJg'),p.jGoal);document.querySelector(`input[name=pace][value=${p.pace}]`).checked=true}
 }
@@ -787,6 +801,10 @@ function drawBk(){const l=S.profile&&S.profile.lastBackup;$('#lastBk').innerHTML
 $('#bkFile').onclick=()=>{try{const blob=new Blob([JSON.stringify(bkPayload(),null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cultiva-backup-'+tk()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);markBk();toast('Backup saved')}catch(e){toast('Couldn\'t save a file here. Try Copy backup code.')}};
 $('#bkCode').onclick=async()=>{const code='CULTIVA1:'+b64e(JSON.stringify(bkPayload()));try{await navigator.clipboard.writeText(code);markBk();toast('Backup code copied. Paste it somewhere private.')}catch(e){$('#rsCode').value=code;$('#rsCode').select();toast('Copy was blocked. The code is in the box below: copy it from there.')}};
 let pending=null;
+function setupRestore(o){S.profile=o.profile;S.days=o.days||{};S.profile.askedShare=S.profile.askedShare||!!S.profile.introSent;saveLocal();$('#sheet').hidden=true;$('#suCode').value='';$('#suMsg').textContent='';render();const n=Object.keys(S.days).length;toast('Welcome back! Restored '+n+' day'+(n===1?'':'s')+' of practice.')}
+$('#suCode').oninput=()=>{$('#suGo').disabled=!$('#suCode').value.trim()};
+$('#suGo').onclick=()=>{try{setupRestore(parseBk($('#suCode').value))}catch(e){$('#suMsg').textContent='That doesn\'t look like a Cultiva backup code. Make sure you copied all of it.'}};
+$('#suFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{setupRestore(parseBk(r.result))}catch(err){$('#suMsg').textContent='That file isn\'t a Cultiva backup. Choose the file named like cultiva-backup-2026-12-04.json.'}};r.readAsText(f);e.target.value=''};
 function parseBk(txt){txt=String(txt||'').trim();if(txt.startsWith('CULTIVA1:'))txt=b64d(txt.slice(9));const o=JSON.parse(txt);if(!o||o.app!=='cultiva'||typeof o.days!=='object'||!o.profile)throw 0;return o}
 function offerRestore(o){pending=o;const n=Object.keys(o.days).length;$('#rsMsg').innerHTML=`Found a backup from <b>${esc(new Date(o.exported).toLocaleDateString())}</b> with ${n} day${n===1?'':'s'} of practice. Restoring <b>replaces</b> what's on this device now. <button class="btn pri" id="rsYes" style="margin-top:8px">Yes, restore it</button> <button class="btn ghost" id="rsNo" style="margin-top:8px">Cancel</button>`;
   $('#rsYes').onclick=()=>{S.profile=pending.profile;S.days=pending.days;pending=null;saveLocal();$('#rsCode').value='';$('#rsMsg').textContent='';render();toast('Progress restored')};
