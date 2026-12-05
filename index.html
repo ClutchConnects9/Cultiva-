@@ -181,6 +181,9 @@ body.focusing #mcard{border-color:transparent;box-shadow:none;background:transpa
 @keyframes celIn{from{opacity:0}to{opacity:1}}@keyframes pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes ripple{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.7);opacity:0}}
 @media(prefers-reduced-motion:reduce){.cel,.cel .pop,.cel .ripple{animation:none}.cel .draw{animation:none;stroke-dashoffset:0}.cel .ripple{display:none}}
+.msg-warn{display:flex;gap:8px;align-items:flex-start;background:light-dark(#fff3dc,#3a2a10);color:light-dark(#6e3c00,#ffd9a0);border:1px solid light-dark(#efb556,#8a5a14);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;text-align:left}
+.msg-warn svg{flex:none;margin-top:2px}
+.toast.warn{background:#f2b14e;color:#2e1a00}
 .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center;z-index:10}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .muted{color:var(--mute);font-size:14px}
@@ -413,8 +416,11 @@ async function flush(id){
   try{if(body)await ref.set(JSON.parse(JSON.stringify(body)))}catch(e){if(e&&e.code==='invalid_argument'){db=null;note('Your progress saves on this device.');busy[id]=false;return}note(e&&e.code==='quota_exceeded'?'Storage is full — older days need clearing.':'Couldn\'t sync just now — saved on this device.')}
   const again=busy[id]==='again';busy[id]=false;if(again)flush(id);
 }
-function note(t){const n=$('#note');n.textContent=t;n.hidden=!t}
-let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),3200)}
+const WARN_ICON='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>';
+function warnMsg(el,t){el.className='msg-warn';el.setAttribute('role','alert');el.innerHTML=WARN_ICON+'<span></span>';el.lastChild.textContent=t}
+function clearMsg(el){el.className='';el.removeAttribute('role');el.textContent=''}
+function note(t){const n=$('#note');n.textContent=t;n.hidden=!t;n.classList.toggle('msg-warn',/Couldn|full/.test(t||''))}
+let toastT;function toast(t,warn){const e=$('#toast');e.textContent=t;e.classList.toggle('warn',!!warn);e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),3200)}
 
 const day=k=>S.days[k]||(S.days[k]={med:0,mDone:false,j:'',jSecs:0,jDone:false,g:['','',''],gDone:false});
 const full=d=>!!(d&&d.mDone&&d.jDone&&d.gDone);
@@ -455,7 +461,17 @@ let mt={run:false,end:0,left:0,dur:0,cred:0},actx=null,iv=null;
 function bell(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();[528,792].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g);g.connect(actx.destination);const t=actx.currentTime+i*.05;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.25/(i+1),t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+4);o.start(t);o.stop(t+4.1)})}catch(e){}}
 function credit(){const k=tk(),d=day(k),el=mt.dur-mt.left,add=el-mt.cred;if(add>0){d.med=(d.med||0)+add;mt.cred=el}if(el>(d.maxSess||0))d.maxSess=Math.round(el);
   const was=d.mDone;d.mDone=d.med>=plan().m*60-1;queue(k);if(d.mDone&&!was)afterDone('Meditation complete');}
-function mTick(){if(!mt.run)return;mt.left=Math.max(0,(mt.end-Date.now())/1000);if(mt.left<=0){mt.run=false;ambStop();credit();bell();buzz();setTimeout(sessionOff,4500);mt.left=0;mt.dur=0;mt.cred=0;toast('Session complete. Well done.')}drawTimer()}
+// ---------- keep a paused or running session if the phone closes the app ----------
+const SK='cultiva-session';
+function saveSess(){try{if(mt.dur>0&&(mt.run||mt.left>0))localStorage.setItem(SK,JSON.stringify({day:tk(),dur:mt.dur,left:mt.left,cred:mt.cred,run:mt.run,end:mt.end}));else localStorage.removeItem(SK)}catch(e){}}
+function clearSess(){try{localStorage.removeItem(SK)}catch(e){}}
+function restoreSess(){try{const o=JSON.parse(localStorage.getItem(SK)||'null');if(!o||o.day!==tk()||!S.profile){clearSess();return}
+  mt.dur=o.dur;mt.cred=o.cred;mt.left=o.run?Math.max(0,(o.end-Date.now())/1000):o.left;mt.run=false;
+  if(mt.left<=0){credit();mt.left=0;mt.dur=0;mt.cred=0;clearSess();render();toast('Your session finished while you were away. Minutes counted.');return}
+  credit();saveSess();render();toast('Your session is paused at '+fmt(mt.left)+'. Press Resume to continue.')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSess()});
+window.addEventListener('pagehide',saveSess);
+function mTick(){if(!mt.run)return;mt.left=Math.max(0,(mt.end-Date.now())/1000);if(mt.left<=0){mt.run=false;ambStop();credit();bell();buzz();setTimeout(sessionOff,4500);mt.left=0;mt.dur=0;mt.cred=0;clearSess();toast('Session complete. Well done.')}drawTimer()}
 function drawTimer(){
   const p=S.profile?plan():null,sel=+$('#mDur').value||5,active=mt.run||mt.left>0;
   $('#tm').textContent=fmt(active?mt.left:sel*60);
@@ -465,12 +481,12 @@ function drawTimer(){
   const d=S.days[tk()];$('#tmLbl').textContent=p?(d&&d.mDone?'Done today · '+Math.round(d.med/60)+' min practiced':'Today\'s set · '+p.m+' min'+(d&&d.med>0?' · '+Math.floor(d.med/60)+' so far':'')):'';
 }
 $('#mGo').onclick=()=>{
-  if(mt.run){mt.left=Math.max(0,(mt.end-Date.now())/1000);mt.run=false;ambStop();sessionOff();credit();render();return}
+  if(mt.run){mt.left=Math.max(0,(mt.end-Date.now())/1000);mt.run=false;ambStop();sessionOff();credit();saveSess();render();return}
   try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
   if(mt.left<=0){mt.dur=mt.left=(+$('#mDur').value||5)*60;mt.cred=0}
-  mt.end=Date.now()+mt.left*1000;mt.run=true;sessionOn();ambStart();drawTimer();try{scrollTo({top:0,behavior:'smooth'})}catch(e){scrollTo(0,0)}
+  mt.end=Date.now()+mt.left*1000;mt.run=true;sessionOn();ambStart();saveSess();drawTimer();try{scrollTo({top:0,behavior:'smooth'})}catch(e){scrollTo(0,0)}
 };
-$('#mReset').onclick=()=>{ambStop();sessionOff();if(mt.run)mt.left=Math.max(0,(mt.end-Date.now())/1000);if(mt.dur)credit();mt={run:false,end:0,left:0,dur:0,cred:0};render()};
+$('#mReset').onclick=()=>{ambStop();sessionOff();setTimeout(clearSess,0);if(mt.run)mt.left=Math.max(0,(mt.end-Date.now())/1000);if(mt.dur)credit();mt={run:false,end:0,left:0,dur:0,cred:0};render()};
 $('#mDur').onchange=drawTimer;
 
 // ---------- journal ----------
@@ -777,8 +793,8 @@ function pingNew(u){ntfy(u?'@'+u+' just started Cultiva 🌱':'Someone new just 
 function pingHello(u){ntfy('@'+u+' says hi from Cultiva 👋')}
 function maybeAskShare(){const p=S.profile;if(!p||p.askedShare||p.introSent||!$('#cel').hidden||document.body.classList.contains('focusing')||!$('#sheet').hidden)return;$('#askUser').value=p.username||'';$('#askShare').hidden=false}
 function closeAsk(){$('#askShare').hidden=true;S.profile.askedShare=true;queue('profile')}
-$('#askNo').onclick=closeAsk;
-$('#askYes').onclick=()=>{const u=$('#askUser').value.trim().replace(/^@/,'').replace(/[^A-Za-z0-9_]/g,'').slice(0,20);if(!u){$('#askHint').textContent='Add a username first, or choose "No, keep me anonymous."';$('#askUser').focus();return}
+$('#askNo').onclick=closeAsk;$('#askUser').addEventListener('input',()=>{const h=$('#askHint');if(h.classList.contains('msg-warn')){clearMsg(h);h.className='muted';h.textContent='Letters, numbers and underscores.'}});
+$('#askYes').onclick=()=>{const u=$('#askUser').value.trim().replace(/^@/,'').replace(/[^A-Za-z0-9_]/g,'').slice(0,20);if(!u){warnMsg($('#askHint'),'Add a username first, or choose "No, keep me anonymous."');$('#askUser').focus();return}
   S.profile.username=u;S.profile.shareName=true;S.profile.introSent=true;pingHello(u);closeAsk();render();toast('Thanks! Your username was shared, one time.')};
 // ---------- calendar reminder ----------
 const APPURL=/^https?:/.test(location.protocol)?location.origin+'/':'https://cultiva-s1md.onrender.com/';
@@ -791,34 +807,34 @@ function drawRem(){const t=S.profile&&S.profile.remTime;if(t&&document.activeEle
 $('#remTime').onchange=()=>{if(S.profile){S.profile.remTime=$('#remTime').value;queue('profile')}drawRem()};
 $('#remIcs').onclick=()=>{const d=remStart(),now=new Date(),stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cultiva//Daily Reminder//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:cultiva-'+now.getTime()+'@cultiva','DTSTAMP:'+stamp,'DTSTART:'+icsDate(d),'DURATION:PT10M','RRULE:FREQ=DAILY','SUMMARY:'+icsEsc(REM_T),'DESCRIPTION:'+icsEsc(REM_D+'\n'+APPURL),'URL:'+APPURL,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(REM_T),'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
-  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='cultiva-reminder.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);if(S.profile){S.profile.remTime=$('#remTime').value;queue('profile')}toast('Open the file to add it to your calendar')}catch(e){toast('Couldn\'t create the file here. Try the Google Calendar button.')}};
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='cultiva-reminder.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);if(S.profile){S.profile.remTime=$('#remTime').value;queue('profile')}toast('Open the file to add it to your calendar')}catch(e){toast('Couldn\'t create the file here. Try the Google Calendar button.',true)}};
 // ---------- backup & restore ----------
 function bkPayload(){return {app:'cultiva',v:1,exported:new Date().toISOString(),profile:S.profile,days:S.days}}
 function b64e(str){const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s)}
 function b64d(str){const bin=atob(str),b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return new TextDecoder().decode(b)}
 function markBk(){S.profile.lastBackup=new Date().toISOString();queue('profile');drawBk()}
 function drawBk(){const l=S.profile&&S.profile.lastBackup;$('#lastBk').innerHTML=l?'Last backup: <b>'+esc(new Date(l).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}))+'</b>':'<b>No backup yet.</b> Saving one now and then protects your progress.'}
-$('#bkFile').onclick=()=>{try{const blob=new Blob([JSON.stringify(bkPayload(),null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cultiva-backup-'+tk()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);markBk();toast('Backup saved')}catch(e){toast('Couldn\'t save a file here. Try Copy backup code.')}};
-$('#bkCode').onclick=async()=>{const code='CULTIVA1:'+b64e(JSON.stringify(bkPayload()));try{await navigator.clipboard.writeText(code);markBk();toast('Backup code copied. Paste it somewhere private.')}catch(e){$('#rsCode').value=code;$('#rsCode').select();toast('Copy was blocked. The code is in the box below: copy it from there.')}};
+$('#bkFile').onclick=()=>{try{const blob=new Blob([JSON.stringify(bkPayload(),null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cultiva-backup-'+tk()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);markBk();toast('Backup saved')}catch(e){toast('Couldn\'t save a file here. Try Copy backup code.',true)}};
+$('#bkCode').onclick=async()=>{const code='CULTIVA1:'+b64e(JSON.stringify(bkPayload()));try{await navigator.clipboard.writeText(code);markBk();toast('Backup code copied. Paste it somewhere private.')}catch(e){$('#rsCode').value=code;$('#rsCode').select();toast('Copy was blocked. The code is in the box below: copy it from there.',true)}};
 let pending=null;
-function setupRestore(o){S.profile=o.profile;S.days=o.days||{};S.profile.askedShare=S.profile.askedShare||!!S.profile.introSent;saveLocal();$('#sheet').hidden=true;$('#suCode').value='';$('#suMsg').textContent='';render();const n=Object.keys(S.days).length;toast('Welcome back! Restored '+n+' day'+(n===1?'':'s')+' of practice.')}
+function setupRestore(o){S.profile=o.profile;S.days=o.days||{};S.profile.askedShare=S.profile.askedShare||!!S.profile.introSent;saveLocal();$('#sheet').hidden=true;$('#suCode').value='';clearMsg($('#suMsg'));render();const n=Object.keys(S.days).length;toast('Welcome back! Restored '+n+' day'+(n===1?'':'s')+' of practice.')}
 $('#suCode').oninput=()=>{$('#suGo').disabled=!$('#suCode').value.trim()};
-$('#suGo').onclick=()=>{try{setupRestore(parseBk($('#suCode').value))}catch(e){$('#suMsg').textContent='That doesn\'t look like a Cultiva backup code. Make sure you copied all of it.'}};
-$('#suFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{setupRestore(parseBk(r.result))}catch(err){$('#suMsg').textContent='That file isn\'t a Cultiva backup. Choose the file named like cultiva-backup-2026-12-04.json.'}};r.readAsText(f);e.target.value=''};
+$('#suGo').onclick=()=>{try{setupRestore(parseBk($('#suCode').value))}catch(e){warnMsg($('#suMsg'),'That doesn\'t look like a Cultiva backup code. Make sure you copied all of it, from "CULTIVA1:" to the end.')}};
+$('#suFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{setupRestore(parseBk(r.result))}catch(err){warnMsg($('#suMsg'),'That file isn\'t a Cultiva backup. Choose the file named like cultiva-backup-2026-12-04.json.')}};r.readAsText(f);e.target.value=''};
 function parseBk(txt){txt=String(txt||'').trim();if(txt.startsWith('CULTIVA1:'))txt=b64d(txt.slice(9));const o=JSON.parse(txt);if(!o||o.app!=='cultiva'||typeof o.days!=='object'||!o.profile)throw 0;return o}
-function offerRestore(o){pending=o;const n=Object.keys(o.days).length;$('#rsMsg').innerHTML=`Found a backup from <b>${esc(new Date(o.exported).toLocaleDateString())}</b> with ${n} day${n===1?'':'s'} of practice. Restoring <b>replaces</b> what's on this device now. <button class="btn pri" id="rsYes" style="margin-top:8px">Yes, restore it</button> <button class="btn ghost" id="rsNo" style="margin-top:8px">Cancel</button>`;
-  $('#rsYes').onclick=()=>{S.profile=pending.profile;S.days=pending.days;pending=null;saveLocal();$('#rsCode').value='';$('#rsMsg').textContent='';render();toast('Progress restored')};
-  $('#rsNo').onclick=()=>{pending=null;$('#rsMsg').textContent=''}}
+function offerRestore(o){pending=o;clearMsg($('#rsMsg'));const n=Object.keys(o.days).length;$('#rsMsg').innerHTML=`Found a backup from <b>${esc(new Date(o.exported).toLocaleDateString())}</b> with ${n} day${n===1?'':'s'} of practice. Restoring <b>replaces</b> what's on this device now. <button class="btn pri" id="rsYes" style="margin-top:8px">Yes, restore it</button> <button class="btn ghost" id="rsNo" style="margin-top:8px">Cancel</button>`;
+  $('#rsYes').onclick=()=>{S.profile=pending.profile;S.days=pending.days;pending=null;saveLocal();$('#rsCode').value='';clearMsg($('#rsMsg'));render();toast('Progress restored')};
+  $('#rsNo').onclick=()=>{pending=null;clearMsg($('#rsMsg'))}}
 $('#rsCode').oninput=()=>{$('#rsGo').disabled=!$('#rsCode').value.trim()};
-$('#rsGo').onclick=()=>{try{offerRestore(parseBk($('#rsCode').value))}catch(e){$('#rsMsg').textContent='That doesn\'t look like a Cultiva backup code. Check that you copied all of it.'}};
-$('#rsFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{offerRestore(parseBk(r.result))}catch(err){$('#rsMsg').textContent='That file isn\'t a Cultiva backup.'}};r.readAsText(f);e.target.value=''};
+$('#rsGo').onclick=()=>{try{offerRestore(parseBk($('#rsCode').value))}catch(e){warnMsg($('#rsMsg'),'That doesn\'t look like a Cultiva backup code. Make sure you copied all of it, from "CULTIVA1:" to the end.')}};
+$('#rsFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{offerRestore(parseBk(r.result))}catch(err){warnMsg($('#rsMsg'),'That file isn\'t a Cultiva backup. Choose the file named like cultiva-backup-2026-12-04.json.')}};r.readAsText(f);e.target.value=''};
 let wipeArm=false;
 $('#wipe').onclick=()=>{if(!wipeArm){wipeArm=true;$('#wipe').textContent='Tap again to permanently delete';setTimeout(()=>{wipeArm=false;$('#wipe').textContent='Delete everything'},5000);return}
   try{localStorage.removeItem(LS)}catch(e){}S={profile:null,days:{}};wipeArm=false;$('#wipe').textContent='Delete everything';render();toast('Everything on this device was deleted')};
-$('#copyJ').onclick=async()=>{const txt=Object.keys(S.days).sort().filter(k=>S.days[k].j||S.days[k].gDone||S.days[k].intention).map(k=>{const d=S.days[k];return k+(d.intention?'\nIntention: '+d.intention:'')+'\nGrateful for: '+(d.g||[]).filter(x=>x).join('; ')+((d.jPrompts||[]).length?'\nPrompt: '+d.jPrompts.join(' / '):'')+'\n'+(d.j||'')}).join('\n\n---\n\n');try{await navigator.clipboard.writeText(txt||'(empty)');toast('Journal copied')}catch(err){toast('Copy was blocked here')}};
+$('#copyJ').onclick=async()=>{const txt=Object.keys(S.days).sort().filter(k=>S.days[k].j||S.days[k].gDone||S.days[k].intention).map(k=>{const d=S.days[k];return k+(d.intention?'\nIntention: '+d.intention:'')+'\nGrateful for: '+(d.g||[]).filter(x=>x).join('; ')+((d.jPrompts||[]).length?'\nPrompt: '+d.jPrompts.join(' / '):'')+'\n'+(d.j||'')}).join('\n\n---\n\n');try{await navigator.clipboard.writeText(txt||'(empty)');toast('Journal copied')}catch(err){toast('Copy was blocked here',true)}};
 
 setInterval(()=>{mTick();jTick();if(tk()!==curDay){curDay=tk();sel=curDay;render()}},250);
-loadLocal();checkBadges(true);render();setTimeout(maybeAskShare,1500);
+loadLocal();checkBadges(true);render();restoreSess();setTimeout(maybeAskShare,1500);
 
 }
 </script>
