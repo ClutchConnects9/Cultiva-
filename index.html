@@ -463,9 +463,11 @@ function credit(){const k=tk(),d=day(k),el=mt.dur-mt.left,add=el-mt.cred;if(add>
   const was=d.mDone;d.mDone=d.med>=plan().m*60-1;queue(k);if(d.mDone&&!was)afterDone('Meditation complete');}
 // ---------- keep a paused or running session if the phone closes the app ----------
 const SK='cultiva-session';
-function saveSess(){try{if(mt.dur>0&&(mt.run||mt.left>0))localStorage.setItem(SK,JSON.stringify({day:tk(),dur:mt.dur,left:mt.left,cred:mt.cred,run:mt.run,end:mt.end}));else localStorage.removeItem(SK)}catch(e){}}
+function saveSess(){try{if(mt.dur>0&&(mt.run||mt.left>0))localStorage.setItem(SK,JSON.stringify({day:tk(),dur:mt.dur,left:mt.run?Math.max(0,(mt.end-Date.now())/1000):mt.left,cred:mt.cred,run:mt.run,end:mt.end,at:Date.now()}));else localStorage.removeItem(SK)}catch(e){}}
 function clearSess(){try{localStorage.removeItem(SK)}catch(e){}}
 function restoreSess(){try{const o=JSON.parse(localStorage.getItem(SK)||'null');if(!o||o.day!==tk()||!S.profile){clearSess();return}
+  const away=Date.now()-(o.at||0);
+  if(away>5*60000){mt.dur=o.dur;mt.cred=o.cred;mt.left=o.left;mt.run=false;credit();mt={run:false,end:0,left:0,dur:0,cred:0};clearSess();render();toast('Welcome back. Your last session reset after more than 5 minutes away. Minutes you practiced still count.');return}
   mt.dur=o.dur;mt.cred=o.cred;mt.left=o.run?Math.max(0,(o.end-Date.now())/1000):o.left;mt.run=false;
   if(mt.left<=0){credit();mt.left=0;mt.dur=0;mt.cred=0;clearSess();render();toast('Your session finished while you were away. Minutes counted.');return}
   credit();saveSess();render();toast('Your session is paused at '+fmt(mt.left)+'. Press Resume to continue.')}catch(e){}}
