@@ -32,6 +32,7 @@ h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-heigh
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+a{color:var(--plum);font-weight:600}
 .wrap{max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px 110px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 14px}
 .top h1{font-size:32px;color:var(--plum)}
@@ -301,7 +302,7 @@ body.focusing #mcard{border-color:transparent;box-shadow:none;background:transpa
       <div id="exUse" class="exu"></div>
       <div class="pacer"><div class="ring"></div><div class="orb" id="orb"></div><div class="ptxt"><b id="pLbl">Ready</b><span id="pCnt"></span></div></div>
       <div class="dur snd" style="text-align:center;margin:0 0 10px">Sound <select class="sndSel" aria-label="Background sound"><option value="none">Silence</option><option value="fountain">Fountain</option><option value="rain">Rain</option><option value="ocean">Ocean waves</option><option value="wind">Wind</option><option value="bowl">Singing bowl</option><option value="om">Om chant</option></select> <input type="range" class="vol" min="0" max="1" step="0.05" value="0.6" aria-label="Volume"></div>
-      <div class="row"><select id="bMin" aria-label="Length"><option value="1">1 min</option><option value="2">2 min</option><option value="3">3 min</option><option value="5" selected>5 min</option><option value="10">10 min</option></select><button class="btn pri" id="bGo">Begin</button></div>
+      <div class="row" style="flex-direction:column;align-items:center;gap:6px"><div class="row"><select id="bMin" aria-label="Length"><option value="1">1 min</option><option value="2">2 min</option><option value="3">3 min</option><option value="4">4 min</option><option value="5" selected>5 min</option><option value="6">6 min</option><option value="7">7 min</option><option value="8">8 min</option><option value="9">9 min</option><option value="10">10 min</option><option value="12">12 min</option><option value="15">15 min</option><option value="20">20 min</option></select><button class="btn pri" id="bGo">Begin</button></div><p class="muted" style="font-size:13px;margin:0;text-align:center">Counts toward your mindful minutes. Your daily Meditation is separate.</p></div>
       <p class="muted" style="font-size:13px;margin:12px 0 0">Never practice while driving or operating machinery. Breathe through your nose if you can. If you feel dizzy or lightheaded, stop and return to normal breathing. Skip breath holds if you're pregnant or have a heart or lung condition, unless your doctor says they're fine.</p>
     </div>
     <div class="card" id="attn" hidden></div>
@@ -401,7 +402,7 @@ const STYLES={
  external:{name:'External processor',home:'You make sense of things by talking, moving and doing. Conversation and action feel like home.',
   why:'Your stretch is to stay with your inner world without turning it outward right away.',
   stretch:[['Silent practice','Practice with no music, guidance or phone. Just the breath.'],['Body scan','Move your attention slowly from your feet to the top of your head, noticing without fixing.'],['Name it silently','When a thought shows up, label it with one word, like "planning" or "worry," and return to the breath.'],['Slow write','Write one sentence, take one full breath, then write the next.']]}};
-const BADGES=[['first',1,'s','First Light','Your first full day'],['b3',3,'s','Three Days','3 days practiced'],['b7',7,'s','One Week','7 days practiced'],['b14',14,'s','Two Weeks','14 days practiced'],['b21',21,'s','Rooted','21 days practiced'],['b30',30,'s','One Month','30 days practiced'],['b66',66,'s','Second Nature','66 days practiced'],['b100',100,'s','Centurion','100 days practiced'],['b180',180,'s','Half Year','180 days practiced'],['b365',365,'s','Full Circle','365 days practiced'],['m60',60,'m','First Hour','60 minutes meditated'],['m600',600,'m','Ten Hours','600 minutes meditated'],['m3000',3000,'m','Fifty Hours','3,000 minutes meditated'],['g30',30,'g','Thankful','30 gratitudes'],['g300',300,'g','Abundant','300 gratitudes'],['ret1',1,'r','Welcome Back','Returned after 3+ days away'],['ret5',5,'r','Resilient','Returned after a break 5 times'],['name10',10,'n','Name It','Named your feelings on 10 days'],['shift10',10,'h','Noticing the Shift','Checked in after practice 10 times'],['int10',10,'i','Intentional','Set an intention on 10 days'],['int50',50,'i','Living Intentionally','Set an intention on 50 days'],['lvl2',1,'l','Level Up','Reached level 2 of your program'],['goal',1,'G','Goal Reached','Reached your program goal'],['settled',20,'q','Settled In','One session of 20 minutes or more'],['breath1',1,'b','First Breath','Your first breathwork session'],['story1',1,'w','Storyteller','Your first long-form entry']];
+const BADGES=[['first',1,'s','First Light','Your first full day'],['b3',3,'s','Three Days','3 days practiced'],['b7',7,'s','One Week','7 days practiced'],['b14',14,'s','Two Weeks','14 days practiced'],['b21',21,'s','Rooted','21 days practiced'],['b30',30,'s','One Month','30 days practiced'],['b66',66,'s','Second Nature','66 days practiced'],['b100',100,'s','Centurion','100 days practiced'],['b180',180,'s','Half Year','180 days practiced'],['b365',365,'s','Full Circle','365 days practiced'],['m60',60,'m','First Hour','60 mindful minutes'],['m600',600,'m','Ten Hours','600 mindful minutes'],['m3000',3000,'m','Fifty Hours','3,000 mindful minutes'],['g30',30,'g','Thankful','30 gratitudes'],['g300',300,'g','Abundant','300 gratitudes'],['ret1',1,'r','Welcome Back','Returned after 3+ days away'],['ret5',5,'r','Resilient','Returned after a break 5 times'],['name10',10,'n','Name It','Named your feelings on 10 days'],['shift10',10,'h','Noticing the Shift','Checked in after practice 10 times'],['int10',10,'i','Intentional','Set an intention on 10 days'],['int50',50,'i','Living Intentionally','Set an intention on 50 days'],['lvl2',1,'l','Level Up','Reached level 2 of your program'],['goal',1,'G','Goal Reached','Reached your program goal'],['settled',20,'q','Settled In','One session of 20 minutes or more'],['breath1',1,'b','First Breath','Your first breathwork session'],['story1',1,'w','Storyteller','Your first long-form entry']];
 
 let uid=null,wallCol=null,W=[],myW=null;
 let S={profile:null,days:{}},db=null,profRef=null,daysCol=null,view='today',sel=tk(),curDay=tk();
@@ -440,7 +441,7 @@ function streaks(){
   if(ks.length){let x=parse(ks[0]);miss=0;while(x<=t){if(full(S.days[key(x)])){run++;miss=0;best=Math.max(best,run)}else if(++miss>=2)run=0;x=addD(x,1)}}
   return{cur,best:Math.max(best,cur)};
 }
-function totals(){let m=0,g=0,f=0;for(const k in S.days){const d=S.days[k];m+=(d.med||0)/60;if(d.gDone)g+=Math.max(3,(d.g||[]).filter(x=>x&&String(x).trim()).length);if(full(d))f++}return{m:Math.floor(m),g,f}}
+function totals(){let m=0,g=0,f=0,mm=0,bm=0;for(const k in S.days){const d=S.days[k];m+=((d.med||0)+(d.breath||0))/60;mm+=(d.med||0)/60;bm+=(d.breath||0)/60;if(d.gDone)g+=Math.max(3,(d.g||[]).filter(x=>x&&String(x).trim()).length);if(full(d))f++}return{m:Math.floor(m),g,f,mm:Math.floor(mm),bm:Math.floor(bm)}}
 function fitness(){let s=0;const t=parse(tk());for(let i=0;i<14;i++){const x=S.days[key(addD(t,-i))];s+=full(x)?1:partial(x)?.4:0}return Math.round(s/14*100)}
 function topFeel(){const t=parse(tk()),c={};for(let i=0;i<14;i++){const f=(S.days[key(addD(t,-i))]||{}).feel;if(f)[...(f.pre||[]),...(f.post||[])].forEach(x=>c[x]=(c[x]||0)+1)}const e=Object.entries(c).sort((a,b)=>b[1]-a[1]);return[[e.length?e[0][0]:'–','Most named feeling (14 days)']]}
 function lift(){const t=parse(tk());let n=0,y=0;for(let i=0;i<14;i++){const f=(S.days[key(addD(t,-i))]||{}).feel;if(f&&f.pre&&f.post&&f.pre.length&&f.post.length){n++;const h=a=>a.filter(x=>HARD.includes(x)).length/a.length;if(h(f.post)<h(f.pre))y++}}return n?[[y+' of '+n,'Practices that eased a hard feeling']]:[]}
@@ -493,8 +494,8 @@ $('#mDur').onchange=drawTimer;
 
 // ---------- journal ----------
 let jt={run:false,last:0};
-function jTick(){if(!jt.run)return;const k=tk(),d=day(k),now=Date.now();d.jSecs=(d.jSecs||0)+Math.min(now-jt.last,1800000)/1000;jt.last=now;jMaybeDone();drawJ()}
-function jStart(){if(jt.run)return;jt.run=true;jt.last=Date.now();wakeOn();drawJ()}
+function jTick(){if(!jt.run)return;const k=tk(),d=day(k),now=Date.now();if(!d.paper&&jt.lastType&&now-jt.lastType>120000){const stopAt=jt.lastType+120000;if(stopAt>jt.last)d.jSecs=(d.jSecs||0)+(stopAt-jt.last)/1000;jt.last=stopAt;jt.run=false;queue(k);if(!mt.run&&!bp.run)wakeOff();jMaybeDone();drawJ();toast('Journal clock paused after 2 quiet minutes. Start typing to continue.');return}d.jSecs=(d.jSecs||0)+Math.min(now-jt.last,1800000)/1000;jt.last=now;jMaybeDone();drawJ()}
+function jStart(){if(jt.run)return;jt.run=true;jt.last=Date.now();jt.lastType=Date.now();wakeOn();drawJ()}
 function jStop(){if(!jt.run)return;jTick();jt.run=false;queue(tk());if(!mt.run&&!bp.run)wakeOff();drawJ()}
 const JOPTS=[1,2,3,4,5,6,7,8,9,10,12,15,20,25,30];
 function setSel(sel,v){v=+v;if(![...sel.options].some(o=>+o.value===v)){const o=document.createElement('option');o.value=v;o.textContent=v+' min';sel.appendChild(o);[...sel.options].sort((a,b)=>a.value-b.value).forEach(x=>sel.appendChild(x))}sel.value=String(v)}
@@ -504,13 +505,13 @@ function drawJDur(){const sel=$('#jDur'),pj=plan().j,cur=jTarget(),key=pj+':'+cu
 $('#jPaper').onchange=()=>{const k=tk(),d=day(k);d.paper=$('#jPaper').checked;queue(k);drawJ();if(d.paper)toast('Press Start when you begin writing. The screen stays on while the clock runs.')};
 $('#jDur').onchange=()=>{const k=tk(),d=day(k),v=+$('#jDur').value;d.jTarget=v===plan().j?0:v;queue(k);jMaybeDone();render()};
 function wc(t){return (String(t||'').trim().match(/\S+/g)||[]).length}
-function jMaybeDone(){const k=tk(),d=day(k);if(!d.jDone&&(wc(d.j)>=40||(d.jSecs>=jTarget()*60&&(d.paper||d.j.trim().length>=10)))){d.jDone=true;jStop();queue(k);afterDone('Journal complete. Keep writing if it\'s flowing.')}}
+function jMaybeDone(){const k=tk(),d=day(k);if(!d.jDone&&(wc(d.j)>=40||(d.jSecs>=jTarget()*60&&(d.paper||d.j.trim().length>=10)))){d.jDone=true;queue(k);afterDone('Journal complete. Keep writing if it\'s flowing.')}}
 function drawJ(){const p=plan(),d=S.days[tk()]||{jSecs:0,jDone:false};drawJDur();$('#jPaper').checked=!!d.paper;$('#jTxt').placeholder=d.paper?'Optional: jot a word or two about what you wrote on paper.':'Start typing whenever you\'re ready. The clock starts on its own. This space is yours, and no one else reads it.';$('#jTxt').style.minHeight=d.paper?'80px':'';
   $('#jt').textContent=fmt(d.jSecs)+' · suggested '+jTarget()+' min'+(d.jDone?' · done ✓':'');
-  $('#jGo').textContent=jt.run?'Pause':d.jSecs>0?'Resume':'Start';$('#jGo').hidden=!!d.jDone&&!jt.run;
+  $('#jGo').textContent=jt.run?'Pause':d.jSecs>0?'Resume':'Start';$('#jGo').hidden=false;
   $('#jTxt').disabled=false;}
 $('#jGo').onclick=()=>{if(jt.run)jStop();else{jStart();if(!day(tk()).paper)setTimeout(()=>$('#jTxt').focus(),0)}};
-$('#jTxt').oninput=e=>{const k=tk();day(k).j=e.target.value;if(!jt.run&&!day(k).jDone)jStart();if(curJMode!=='own'){const dd=day(k),pr=$('#prompt').textContent;dd.jPrompts=dd.jPrompts||[];if(pr&&!dd.jPrompts.includes(pr)){dd.jPrompts.push(pr);if(dd.jPrompts.length>3)dd.jPrompts.shift()}}if(curJMode==='long')day(k).jLong=true;queue(k);jMaybeDone()};
+$('#jTxt').oninput=e=>{const k=tk();day(k).j=e.target.value;jt.lastType=Date.now();if(!jt.run)jStart();if(curJMode!=='own'){const dd=day(k),pr=$('#prompt').textContent;dd.jPrompts=dd.jPrompts||[];if(pr&&!dd.jPrompts.includes(pr)){dd.jPrompts.push(pr);if(dd.jPrompts.length>3)dd.jPrompts.shift()}}if(curJMode==='long')day(k).jLong=true;queue(k);jMaybeDone()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&jt.run){jTick();queue(tk())}if(!document.hidden){mTick();jTick()}});
 
 // ---------- gratitude ----------
@@ -577,7 +578,7 @@ function render(){
   $('#steps').innerHTML=p.st.map((m,i)=>{const when=i<p.L?'Done':i===p.L?'Now':'~ '+addD(p.ws,(i-p.L)*7).toLocaleDateString(undefined,{month:'short',day:'numeric'});return`<li class="${i<p.L?'past':i===p.L?'cur':''}"><span>Level ${i+1} · ${m} min meditation · ${p.jAt(i)} min writing</span><em>${when}</em></li>`}).join('');
   // log
   const t=totals();
-  $('#stats').innerHTML=[[fitness()+'%','Consistency (14 days)'],[t.f,'Full days'],[s.best,'Longest rhythm'],[t.m,'Minutes meditated'],[t.g,'Gratitudes written'],...topFeel(),...lift()].map(x=>`<div><b>${x[0].toLocaleString()}</b><span>${x[1]}</span></div>`).join('');
+  $('#stats').innerHTML=[[fitness()+'%','Consistency (14 days)'],[t.f,'Full days'],[s.best,'Longest rhythm'],[t.m,'Mindful minutes',t.bm?t.mm.toLocaleString()+' meditation · '+t.bm.toLocaleString()+' breathwork':''],[t.g,'Gratitudes written'],...topFeel(),...lift()].map(x=>`<div><b>${x[0].toLocaleString()}</b><span>${x[1]}</span>${x[2]?`<small class="muted" style="display:block;font-size:12px;margin-top:2px">${x[2]}</small>`:''}</div>`).join('');
   drawCal();drawPE();
   drawEntry();drawPractice();drawBk();drawRem();drawNow(d);drawIntent(d);if(!$('#guidedChips').children.length)drawGuided();$('#afterCard').hidden=!((d.med||0)>0);checkUnlocks();checkBadges();
   document.querySelectorAll('.sndSel').forEach(x=>x.value=soundSel());document.querySelectorAll('.vol').forEach(x=>{if(document.activeElement!==x)x.value=volSel()});
