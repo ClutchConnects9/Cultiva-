@@ -152,6 +152,8 @@ textarea:disabled{opacity:.6}
 details summary{cursor:pointer;font-weight:600;color:var(--plum);min-height:32px}
 .plist{margin:6px 0 4px;padding-left:20px}.plist li{margin:6px 0}.plist b{color:var(--plum)}
 .tag{display:inline-block;background:var(--plumbg);color:var(--plum);border-radius:10px;padding:2px 10px;font-size:13px;font-weight:700;margin-bottom:6px}
+.pJump{display:flex;gap:8px;margin:0 0 14px}.pJump button{flex:1;font:inherit;font-size:14px;font-weight:600;padding:12px 6px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--plum);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;line-height:1.15}.pJump button:active{transform:scale(.97)}.pJump svg{width:22px;height:22px}
+.sndPrev{font:inherit;font-size:13px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--plum);cursor:pointer;font-weight:600}
 .snd{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.snd select{margin:0}.vol{width:110px;accent-color:#e59a2b}
 .ctitle{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:2px;margin-bottom:8px;text-align:left}.ctitle h3{margin:0;white-space:nowrap}.ctitle .muted{font-size:14px}
 .prow{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;margin:0 0 10px}.prow .prompt{flex:1}
@@ -228,7 +230,7 @@ body.focusing #mcard{border-color:transparent;box-shadow:none;background:transpa
       <p class="focusHint">Focus mode. Press Pause to see everything again.</p>
       <details class="sset" id="sset"><summary id="ssetSum">Session settings</summary>
       <div class="dur"><label for="mDur">Session length</label><select id="mDur"></select></div>
-      <div class="dur snd">Sound <select class="sndSel" aria-label="Background sound"><option value="none">Silence</option><option value="fountain">Fountain</option><option value="rain">Rain</option><option value="ocean">Ocean waves</option><option value="wind">Wind</option><option value="bowl">Singing bowl</option><option value="om">Om chant</option></select> <input type="range" class="vol" min="0" max="1" step="0.05" value="0.6" aria-label="Volume"></div>
+      <div class="dur snd">Sound <select class="sndSel" aria-label="Background sound"><option value="none">Silence</option><optgroup label="Nature"><option value="stream">Stream</option><option value="rain">Rain</option><option value="storm">Thunderstorm</option><option value="ocean">Ocean waves</option><option value="wind">Wind</option><option value="birds">Birds</option></optgroup><optgroup label="Tones"><option value="bowl">Singing bowl</option><option value="om">Om chant</option></optgroup><optgroup label="Soft textures"><option value="brush">Soft brushing</option><option value="tap">Gentle tapping</option><option value="keys">Keyboard typing</option></optgroup></select> <button type="button" class="sndPrev">Preview</button> <input type="range" class="vol" min="0" max="1" step="0.05" value="0.6" aria-label="Volume"></div>
       <p class="muted" style="font-size:12px;margin:6px 0 0">Your screen stays on during a session so the timer and sound keep going. Never practice while driving or operating machinery.</p>
       </details>
       <div class="prep" id="prep"><div class="prephd">Before you begin <span>(optional)</span></div>
@@ -305,6 +307,7 @@ body.focusing #mcard{border-color:transparent;box-shadow:none;background:transpa
 
 
   <section id="v-practice" hidden>
+    <nav class="pJump" id="pJump" hidden aria-label="Jump to a practice"></nav>
     <div class="card" id="lockCard" hidden></div>
     <div class="card" id="breathCard" hidden>
       <h3>Breathwork</h3>
@@ -312,7 +315,7 @@ body.focusing #mcard{border-color:transparent;box-shadow:none;background:transpa
       <div class="exs" id="exs"></div>
       <div id="exUse" class="exu"></div>
       <div class="pacer"><div class="ring"></div><div class="orb" id="orb"></div><div class="ptxt"><b id="pLbl">Ready</b><span id="pCnt"></span></div></div>
-      <div class="dur snd" style="text-align:center;margin:0 0 10px">Sound <select class="sndSel" aria-label="Background sound"><option value="none">Silence</option><option value="fountain">Fountain</option><option value="rain">Rain</option><option value="ocean">Ocean waves</option><option value="wind">Wind</option><option value="bowl">Singing bowl</option><option value="om">Om chant</option></select> <input type="range" class="vol" min="0" max="1" step="0.05" value="0.6" aria-label="Volume"></div>
+      <div class="dur snd" style="text-align:center;margin:0 0 10px">Sound <select class="sndSel" aria-label="Background sound"><option value="none">Silence</option><optgroup label="Nature"><option value="stream">Stream</option><option value="rain">Rain</option><option value="storm">Thunderstorm</option><option value="ocean">Ocean waves</option><option value="wind">Wind</option><option value="birds">Birds</option></optgroup><optgroup label="Tones"><option value="bowl">Singing bowl</option><option value="om">Om chant</option></optgroup><optgroup label="Soft textures"><option value="brush">Soft brushing</option><option value="tap">Gentle tapping</option><option value="keys">Keyboard typing</option></optgroup></select> <button type="button" class="sndPrev">Preview</button> <input type="range" class="vol" min="0" max="1" step="0.05" value="0.6" aria-label="Volume"></div>
       <div class="row" style="flex-direction:column;align-items:center;gap:6px"><div class="row"><select id="bMin" aria-label="Length"><option value="1">1 min</option><option value="2">2 min</option><option value="3">3 min</option><option value="4">4 min</option><option value="5" selected>5 min</option><option value="6">6 min</option><option value="7">7 min</option><option value="8">8 min</option><option value="9">9 min</option><option value="10">10 min</option><option value="12">12 min</option><option value="15">15 min</option><option value="20">20 min</option></select><button class="btn pri" id="bGo">Begin</button></div><p class="muted" style="font-size:13px;margin:0;text-align:center">Counts toward your mindful minutes. Your daily Meditation is separate.</p></div>
       <p class="muted" style="font-size:13px;margin:12px 0 0">Never practice while driving or operating machinery. Breathe through your nose if you can. If you feel dizzy or lightheaded, stop and return to normal breathing. Skip breath holds if you're pregnant or have a heart or lung condition, unless your doctor says they're fine.</p>
     </div>
@@ -498,7 +501,7 @@ $('#mGo').onclick=()=>{
   if(mt.run){mt.left=Math.max(0,(mt.end-Date.now())/1000);mt.run=false;ambStop();sessionOff();credit();saveSess();render();return}
   try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
   if(mt.left<=0){mt.dur=mt.left=(+$('#mDur').value||5)*60;mt.cred=0}
-  mt.end=Date.now()+mt.left*1000;mt.run=true;sessionOn();ambStart();saveSess();drawTimer();try{scrollTo({top:0,behavior:'smooth'})}catch(e){scrollTo(0,0)}
+  mt.end=Date.now()+mt.left*1000;mt.run=true;prevReset();sessionOn();ambStart();saveSess();drawTimer();try{scrollTo({top:0,behavior:'smooth'})}catch(e){scrollTo(0,0)}
 };
 $('#mReset').onclick=()=>{ambStop();sessionOff();setTimeout(clearSess,0);if(mt.run)mt.left=Math.max(0,(mt.end-Date.now())/1000);if(mt.dur)credit();mt={run:false,end:0,left:0,dur:0,cred:0};render()};
 $('#mDur').onchange=drawTimer;
@@ -625,7 +628,14 @@ function noise(c,type){if(nb[type])return nb[type];const len=c.sampleRate*6,b=c.
 function src(c,type){const s=c.createBufferSource();s.buffer=noise(c,type);s.loop=true;s.start();return s}
 function filt(c,t,f,q){const x=c.createBiquadFilter();x.type=t;x.frequency.value=f;if(q)x.Q.value=q;return x}
 function lfo(c,rate,depth,target){const o=c.createOscillator(),g=c.createGain();o.frequency.value=rate;g.gain.value=depth;o.connect(g);g.connect(target);o.start();return o}
-function soundSel(){return (S.profile&&S.profile.sound)||'none'}
+function burst(c,dest,t,dur,type){const x=c.createBufferSource();x.buffer=noise(c,type||'white');x.connect(dest);x.start(t,Math.random()*5,dur);return x}
+function env(c,t,a,peak,d){const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d);return g}
+function note(c,t,f0,f1,d,v,att){const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.setValueAtTime(v,t+Math.max(att,d*.6));g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);o.start(t);o.stop(t+d+.02);return{o,g}}
+function pan(c,p){if(c.createStereoPanner){const x=c.createStereoPanner();x.pan.value=Math.max(-1,Math.min(1,p));return x}return c.createGain()}
+// schedules events a few seconds ahead on the audio clock, so sounds stay smooth when the phone screen is off
+function sched(c,timers,fn){let nt=c.currentTime+.1;const tick=()=>{if(nt<c.currentTime)nt=c.currentTime+.05;let k=0;while(nt<c.currentTime+3&&k++<200)nt+=Math.max(.02,fn(nt))};tick();timers.push(setInterval(tick,400))}
+const R=(a,b)=>a+Math.random()*(b-a);
+function soundSel(){const v=(S.profile&&S.profile.sound)||'none';return v==='fountain'?'stream':v}
 function volSel(){const v=S.profile&&S.profile.vol;return typeof v==='number'?v:.6}
 function ambStart(){
   ambStop(true);const kind=soundSel();if(kind==='none')return;const c=actxGet();if(!c)return;
@@ -634,8 +644,43 @@ function ambStart(){
   if(kind==='rain'){const n=src(c,'pink'),h=filt(c,'highpass',500),l=filt(c,'lowpass',8000),g=c.createGain();g.gain.value=.9;n.connect(h);h.connect(l);l.connect(g);g.connect(lvl);nodes.push(n)}
   if(kind==='ocean'){const n=src(c,'brown'),l=filt(c,'lowpass',900),g=c.createGain();g.gain.value=.45;n.connect(l);l.connect(g);g.connect(lvl);nodes.push(n,lfo(c,.075,.4,g.gain),lfo(c,.075,500,l.frequency))}
   if(kind==='wind'){const n=src(c,'pink'),b=filt(c,'bandpass',500,.8),g=c.createGain();g.gain.value=.8;n.connect(b);b.connect(g);g.connect(lvl);nodes.push(n,lfo(c,.05,300,b.frequency),lfo(c,.11,.35,g.gain))}
-  if(kind==='fountain'){const n=src(c,'white'),b1=filt(c,'bandpass',1600,.6),b2=filt(c,'bandpass',4200,.9),g=c.createGain();g.gain.value=.55;n.connect(b1);n.connect(b2);b1.connect(g);b2.connect(g);g.connect(lvl);nodes.push(n,lfo(c,.35,250,b1.frequency),lfo(c,.6,.08,g.gain));
-    const drip=()=>{if(!amb)return;const o=c.createOscillator(),e=c.createGain(),t=c.currentTime,f=900+Math.random()*1600;o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.6,t+.06);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.05+Math.random()*.05,t+.005);e.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(e);e.connect(lvl);o.start(t);o.stop(t+.15);timers.push(setTimeout(drip,120+Math.random()*700))};timers.push(setTimeout(drip,300))}
+  if(kind==='stream'){const bed=src(c,'brown'),bl=filt(c,'lowpass',650),bg=c.createGain();bg.gain.value=.38;bed.connect(bl);bl.connect(bg);bg.connect(lvl);
+    const w=src(c,'white'),hp=filt(c,'highpass',300);w.connect(hp);nodes.push(bed,w);
+    const bands=[-.6,-.2,.25,.6].map((pp,i)=>{const b=filt(c,'bandpass',600+i*450,6),g=c.createGain(),p=pan(c,pp);g.gain.value=.75;hp.connect(b);b.connect(g);g.connect(p);p.connect(lvl);return b});
+    sched(c,timers,t=>{bands.forEach(b=>{if(Math.random()<.55)b.frequency.setTargetAtTime(320+Math.random()*Math.random()*2400,t,.025)});return R(.05,.16)});
+    sched(c,timers,t=>{const f=R(280,1100),o=c.createOscillator(),e=env(c,t,.004,R(.012,.035),R(.04,.09)),p=pan(c,R(-.7,.7));o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*R(1.4,2.4),t+.07);o.connect(e);e.connect(p);p.connect(lvl);o.start(t);o.stop(t+.15);return R(.06,.4)})}
+  if(kind==='storm'){const n=src(c,'pink'),h=filt(c,'highpass',450),l=filt(c,'lowpass',6500),g=c.createGain();g.gain.value=.75;n.connect(h);h.connect(l);l.connect(g);g.connect(lvl);
+    const b=src(c,'brown'),bl=filt(c,'lowpass',320),bg=c.createGain();bg.gain.value=.3;b.connect(bl);bl.connect(bg);bg.connect(lvl);nodes.push(n,b,lfo(c,.06,.12,g.gain));
+    let first=true;
+    // thunder: always a slow, rolling build (no sudden cracks)
+    sched(c,timers,t=>{if(first){first=false;return R(5,9)}const far=Math.random()<.6,d=far?R(6,10):R(5,8),lp=filt(c,'lowpass',far?650:1300),tg=c.createGain(),p=pan(c,R(-.6,.6)),pk=far?R(.55,.8):R(.85,1.15);
+      lp.frequency.setValueAtTime(far?650:1300,t);lp.frequency.exponentialRampToValueAtTime(140,t+d);
+      tg.gain.setValueAtTime(0,t);tg.gain.linearRampToValueAtTime(pk,t+(far?1.4:.6));let tt=t+(far?1.4:.6);
+      for(let k=0;k<3;k++){tt+=R(.6,1.4);tg.gain.linearRampToValueAtTime(pk*R(.35,.9),tt)}tg.gain.linearRampToValueAtTime(0,t+d);
+      burst(c,lp,t,d+.2,'brown');lp.connect(tg);tg.connect(p);p.connect(lvl);return d+R(9,26)})}
+  if(kind==='birds'){const air=src(c,'pink'),al=filt(c,'lowpass',1100),ag=c.createGain();ag.gain.value=.1;air.connect(al);al.connect(ag);ag.connect(lvl);nodes.push(air,lfo(c,.07,.04,ag.gain));
+    const out=(x,pp)=>{const p=pan(c,pp),hp=filt(c,'lowpass',7000);x.connect(hp);hp.connect(p);p.connect(lvl)};
+    sched(c,timers,t=>{const pp=R(-.8,.8),v=R(.07,.16),kind=Math.floor(Math.random()*4);let tt=t;
+      if(kind===0){const n=3+Math.floor(Math.random()*4),f=R(4000,5200);for(let i=0;i<n;i++){const x=note(c,tt,f,f*.62,.055,v,.006);out(x.g,pp);tt+=R(.08,.12)}}
+      else if(kind===1){const f=R(3500,4100);out(note(c,tt,f,f*.98,.35,v,.04).g,pp);tt+=.4;out(note(c,tt,f*.84,f*.83,.42,v*.9,.04).g,pp);tt+=.45}
+      else if(kind===2){const d=R(.6,1.1),f=R(3400,4400),x=note(c,tt,f,f*.9,d,v*.8,.05),m=c.createOscillator(),mg=c.createGain();m.frequency.value=R(20,30);mg.gain.value=R(350,600);m.connect(mg);mg.connect(x.o.frequency);m.start(tt);m.stop(tt+d+.05);out(x.g,pp);tt+=d}
+      else{const n=3+Math.floor(Math.random()*3);for(let i=0;i<n;i++){const f=R(2200,3400),up=Math.random()<.5;out(note(c,tt,f,up?f*1.25:f*.8,.14,v,.015).g,pp);tt+=R(.18,.26)}}
+      return tt-t+R(.5,3.5)})}
+  if(kind==='brush'){let side=1;
+    sched(c,timers,t=>{const d=R(.6,1.6),h=filt(c,'highpass',900),b=filt(c,'bandpass',2600,.8),g=c.createGain(),p=pan(c,side*R(.3,.8)),f0=R(1800,3200);side=-side;
+      b.frequency.setValueAtTime(f0,t);b.frequency.linearRampToValueAtTime(f0*(Math.random()<.5?1.5:.7),t+d);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1.4,t+d*.35);g.gain.linearRampToValueAtTime(.95,t+d*.7);g.gain.linearRampToValueAtTime(0,t+d);
+      burst(c,h,t,d+.05,'pink');h.connect(b);b.connect(g);g.connect(p);p.connect(lvl);return d*R(.7,.95)+R(0,.5)})}
+  if(kind==='tap'){const surf=[[420,9,-.5],[620,10,.4],[880,8,-.2],[300,7,.6]];let grp=0,si=0;
+    sched(c,timers,t=>{if(grp<=0){grp=3+Math.floor(Math.random()*6);si=Math.floor(Math.random()*surf.length);return R(.4,1.6)}grp--;
+      const [f,q,pp]=surf[si],v=R(.6,1),b=filt(c,'bandpass',f*R(.97,1.03),q),e=env(c,t,.002,v*5.5,.09),p=pan(c,pp);burst(c,b,t,.12);b.connect(e);e.connect(p);p.connect(lvl);
+      const o=c.createOscillator(),e2=env(c,t,.002,v*.3,.05);o.frequency.setValueAtTime(f*.5,t);o.frequency.exponentialRampToValueAtTime(f*.35,t+.05);o.connect(e2);e2.connect(p);o.start(t);o.stop(t+.1);
+      if(Math.random()<.3)si=(si+1)%surf.length;return R(.09,.23)})}
+  if(kind==='keys'){const room=filt(c,'lowpass',5000);room.connect(lvl);let word=0;
+    const key=(t,sp)=>{const b=filt(c,'bandpass',sp?1100:R(1700,3200),1.2),e=env(c,t,.001,sp?.5:R(.35,.6),sp?.06:R(.022,.04)),p=pan(c,sp?0:R(-.25,.25));burst(c,b,t,.1);b.connect(e);e.connect(p);p.connect(room);
+      const th=filt(c,'lowpass',sp?260:380),e2=env(c,t,.001,sp?.9:.55,.04);burst(c,th,t,.1,'brown');th.connect(e2);e2.connect(p);
+      const r=t+R(.06,.09),b2=filt(c,'bandpass',R(2500,3500),1.5),e3=env(c,r,.001,.12,.015);burst(c,b2,r,.05);b2.connect(e3);e3.connect(p)};
+    sched(c,timers,t=>{if(word<=0){key(t,true);word=2+Math.floor(Math.random()*7);return Math.random()<.12?R(1,3.5):R(.14,.32)}word--;key(t,false);return R(.07,.18)})}
   if(kind==='om'){const hum=c.createOscillator(),hg=c.createGain();hum.frequency.value=136.1;hg.gain.value=.025;hum.connect(hg);hg.connect(lvl);hum.start();nodes.push(hum);
     const chant=()=>{if(!amb)return;const t=c.currentTime+.05,D=9,o1=c.createOscillator(),o2=c.createOscillator(),lp=filt(c,'lowpass',2500),f1=filt(c,'bandpass',700,6),f2=filt(c,'bandpass',1150,8),g=c.createGain(),g1=c.createGain(),g2=c.createGain();
       o1.type=o2.type='sawtooth';o1.frequency.value=136.1;o2.frequency.value=136.7;g1.gain.value=2.4;g2.gain.setValueAtTime(1.2,t);g2.gain.linearRampToValueAtTime(.08,t+5.5);
@@ -652,6 +697,11 @@ function ambStart(){
 }
 function ambStop(now){if(!amb)return;const a=amb;amb=null;a.timers.forEach(clearTimeout);const c=ac,t=c.currentTime;try{a.out.gain.cancelScheduledValues(t);a.out.gain.setValueAtTime(a.out.gain.value,t);a.out.gain.linearRampToValueAtTime(0,t+(now?.05:1.5))}catch(e){}setTimeout(()=>{a.nodes.forEach(n=>{try{n.stop()}catch(e){}});try{a.out.disconnect()}catch(e){}},now?100:1700)}
 document.querySelectorAll('.sndSel').forEach(sel=>sel.onchange=()=>{if(!S.profile)return;S.profile.sound=sel.value;if(sel.value!=='none'&&(mt.run||bp.run))phoneAudioOn();queue('profile');document.querySelectorAll('.sndSel').forEach(x=>x.value=sel.value);drawTimer();if(amb||mt.run||bp.run)ambStart()});
+let prevT=null;
+function prevReset(){clearTimeout(prevT);prevT=null;document.querySelectorAll('.sndPrev').forEach(b=>b.textContent='Preview')}
+document.querySelectorAll('.sndPrev').forEach(b=>b.onclick=()=>{if(mt.run||bp.run)return;if(prevT){ambStop();phoneAudioOff();prevReset();return}
+  if(soundSel()==='none'){toast('Pick a sound first.',true);return}phoneAudioOn();ambStart();document.querySelectorAll('.sndPrev').forEach(x=>x.textContent='Stop');
+  prevT=setTimeout(()=>{if(!mt.run&&!bp.run){ambStop();phoneAudioOff()}prevReset()},10000)});
 document.querySelectorAll('.vol').forEach(r=>r.oninput=()=>{if(!S.profile)return;S.profile.vol=+r.value;document.querySelectorAll('.vol').forEach(x=>x.value=r.value);if(amb)amb.lvl.gain.value=+r.value;clearTimeout(r._t);r._t=setTimeout(()=>queue('profile'),600)});
 let bx='sigh',bp={run:false,t0:0,end:0,i:0,pe:0,tm:null};
 function bStep(){
@@ -670,7 +720,7 @@ function bFinish(done){
   $('#pLbl').textContent=done?'Well done':'Ready';$('#pCnt').textContent='';$('#bGo').textContent='Begin';
   if(done){toast('Breathwork complete');buzz()}
 }
-$('#bGo').onclick=()=>{if(bp.run){bFinish(false);return}bp={run:true,t0:Date.now(),end:Date.now()+(+$('#bMin').value)*60000,i:0,pe:0,tm:null};$('#bGo').textContent='Stop';sessionOn();ambStart();bStep()};
+$('#bGo').onclick=()=>{if(bp.run){bFinish(false);return}bp={run:true,t0:Date.now(),end:Date.now()+(+$('#bMin').value)*60000,i:0,pe:0,tm:null};prevReset();$('#bGo').textContent='Stop';sessionOn();ambStart();bStep()};
 setInterval(()=>{if(bp.run){$('#pCnt').textContent=Math.max(1,Math.ceil((bp.pe-Date.now())/1000))+' · '+fmt((bp.end-Date.now())/1000)+' left'}},200);
 $('#exs').onclick=e=>{const b=e.target.closest('button[data-x]');if(!b||bp.run)return;bx=b.dataset.x;if(bx==='sigh')$('#bMin').value='5';drawPractice()};
 let qa=[],retake=false;
@@ -684,8 +734,12 @@ function goUnlock(id){if(id==='long'){document.querySelector('.tabs button[data-
 function unlockArt(){return `<svg viewBox="0 0 200 200" aria-hidden="true"><rect class="ripple" width="200" height="200" rx="46" fill="none" stroke="#e59a2b" stroke-width="4"/><g class="pop"><rect width="200" height="200" rx="46" fill="#4a2858"/>
   <path class="draw" pathLength="1" d="M70 96V74a30 30 0 0 1 58-10" fill="none" stroke="#f3edf5" stroke-width="11" stroke-linecap="round" style="animation-delay:.35s"/>
   <rect x="58" y="94" width="84" height="66" rx="14" fill="#e59a2b"/><circle cx="100" cy="122" r="8" fill="#2a1500"/><rect x="96" y="124" width="8" height="18" rx="4" fill="#2a1500"/></g></svg>`}
+$('#pJump').addEventListener('click',e=>{const b=e.target.closest('button[data-u]');if(b)goUnlock(b.dataset.u)});
 function drawLocks(){const n=practicedDays(),locked=UNL.filter(u=>!isOpen(u[0])),el=$('#lockCard');
   ['breathCard','attn','mind'].forEach((id,i)=>$('#'+id).hidden=!isOpen(UNL[i][0]));
+  {const ic={breath:'<path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h8"/>',attn:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',mind:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>'},
+    nm={breath:'Breathwork',attn:'Meditation focus',mind:'Journaling style'},op=['breath','attn','mind'].filter(isOpen),pj=$('#pJump');
+    pj.hidden=!op.length;pj.innerHTML=op.map(id=>`<button type="button" data-u="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[id]}</svg>${nm[id]}</button>`).join('')}
   if(!locked.length){el.hidden=true;return}el.hidden=false;
   el.innerHTML=`<h3>Your practice grows with you</h3><p class="muted" style="margin:0 0 8px">Like Mindful Reps, new practices open up as you show up. You've practiced ${n} day${n===1?'':'s'} so far.</p><ul class="steps">${locked.map(u=>`<li><span><b>${u[2]}</b><br><span class="muted" style="font-size:13px">${u[3]}</span></span><em>Day ${u[1]}</em></li>`).join('')}</ul><p class="muted" style="font-size:13px;margin:10px 0 6px">Already experienced? You can open everything now.</p><button class="btn" id="unlockAll">Open everything now</button>`;
   $('#unlockAll').onclick=()=>{S.profile.unlockAll=true;S.profile.seenUnl=UNL.map(u=>u[0]);queue('profile');render();toast('Everything is open')};
