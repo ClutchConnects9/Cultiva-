@@ -14,7 +14,7 @@
 <title>Cultiva</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22lq%22%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20rx%3D%2246%22/%3E%3C/clipPath%3E%3C/defs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20rx%3D%2246%22%20fill%3D%22%234a2858%22/%3E%3Cg%20clip-path%3D%22url%28%23lq%29%22%20fill%3D%22none%22%20stroke%3D%22%23f3edf5%22%20stroke-width%3D%229%22%3E%3Ccircle%20cx%3D%2292%22%20cy%3D%22112%22%20r%3D%2276%22%20opacity%3D%22.32%22/%3E%3Ccircle%20cx%3D%2295%22%20cy%3D%22109%22%20r%3D%2256%22%20opacity%3D%22.55%22/%3E%3Ccircle%20cx%3D%2297%22%20cy%3D%22106%22%20r%3D%2237%22%20opacity%3D%22.82%22/%3E%3C/g%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22104%22%20r%3D%2218%22%20fill%3D%22%23e59a2b%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@700&family=Fraunces:ital,opsz,wght,SOFT@1,9..144,400,100&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, grounded, quietly firm — a practice, not a game
    IDEA: a meditation bell and a daily ledger kept in one small book
@@ -35,8 +35,9 @@ button{cursor:pointer}
 a{color:var(--plum);font-weight:600}
 .wrap{max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px 110px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 14px}
-.top h1{font-size:32px;color:var(--plum)}
-.sub{color:var(--mute);font-size:14px}.brandrow{display:flex;gap:12px;align-items:flex-start}.logo{width:48px;height:48px;flex:none;margin-top:2px}.slogan{font:italic 400 17px/1.2 "Instrument Serif",serif;color:var(--plum);margin-bottom:2px}
+.top h1{font-size:30px;color:var(--plum)}
+.wm{font-family:"Plus Jakarta Sans",Manrope,system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.03em;line-height:1.05;white-space:nowrap}.ii{position:relative;display:inline-block}.dt{position:absolute;left:50%;top:.1em;width:.16em;height:.16em;border-radius:50%;background:#e59a2b;transform:translateX(-58%)}
+.sub{color:var(--mute);font-size:14px}.brandrow{display:flex;gap:12px;align-items:flex-start}.logo{width:48px;height:48px;flex:none;margin-top:2px}.slogan{font:italic 400 15px/1.25 Fraunces,"Instrument Serif",serif;font-variation-settings:"SOFT" 100;color:var(--plum);margin-bottom:2px}
 .streak{background:var(--plum);color:var(--bg);border-radius:18px;padding:8px 14px;text-align:center;flex:none}
 .streak b{display:block;font:400 30px/1 "Instrument Serif",serif}
 .streak span{font-size:12px}.pills{display:flex;gap:8px;flex:none}.streak.alt{background:var(--sun);color:var(--sunink)}
@@ -49,7 +50,7 @@ a{color:var(--plum);font-weight:600}
 .ci{display:grid;grid-template-columns:70px repeat(5,1fr);gap:6px;align-items:center;margin-bottom:8px;font-size:14px;font-weight:600}
 .ci button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600}
 .ci button.on{background:var(--plum);color:var(--bg);border-color:var(--plum)}
-@media(max-width:420px){.top{flex-wrap:wrap}.top h1{font-size:28px}.streak{padding:6px 10px}.streak b{font-size:24px}}
+@media(max-width:420px){.top{flex-wrap:wrap}.top h1{font-size:27px}.streak{padding:6px 10px}.streak b{font-size:24px}}
 .note{font-size:13px;color:var(--mute);background:var(--plumbg);border-radius:10px;padding:8px 12px;margin-bottom:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
 .card h2{font-size:28px;margin-bottom:6px}.card h3{font-size:24px;margin-bottom:8px}
@@ -153,6 +154,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--plum);min-height:32px
 .plist{margin:6px 0 4px;padding-left:20px}.plist li{margin:6px 0}.plist b{color:var(--plum)}
 .tag{display:inline-block;background:var(--plumbg);color:var(--plum);border-radius:10px;padding:2px 10px;font-size:13px;font-weight:700;margin-bottom:6px}
 .pJump{display:flex;gap:8px;margin:0 0 14px}.pJump button{flex:1;font:inherit;font-size:14px;font-weight:600;padding:12px 6px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--plum);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;line-height:1.15}.pJump button:active{transform:scale(.97)}.pJump svg{width:22px;height:22px}
+.wnl{margin:0;padding-left:20px;color:var(--ink);display:grid;gap:8px;font-size:15px;line-height:1.4}
 .sndPrev{font:inherit;font-size:13px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--plum);cursor:pointer;font-weight:600}
 .snd{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.snd select{margin:0}.vol{width:110px;accent-color:#e59a2b}
 .ctitle{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:2px;margin-bottom:8px;text-align:left}.ctitle h3{margin:0;white-space:nowrap}.ctitle .muted{font-size:14px}
@@ -191,8 +193,8 @@ body.focusing #mcard{border-color:transparent;box-shadow:none;background:transpa
 #splash{position:fixed;inset:0;z-index:50;background:#4a2858;display:grid;place-items:center;transition:opacity .6s ease;cursor:pointer}#splash.out{opacity:0;pointer-events:none}
 .spIn{text-align:center}.spLogo{width:112px;height:112px;animation:spPop .7s cubic-bezier(.2,1.3,.4,1) both}
 .spd{stroke-dasharray:1.05 1;stroke-dashoffset:1.05;animation:spDraw .8s ease-out forwards}.spDot{transform-origin:100px 104px;animation:spPop .5s .9s cubic-bezier(.2,1.5,.4,1) both}
-.spName{font:400 52px/1 "Instrument Serif",Georgia,serif;color:#f3edf5;margin-top:18px;animation:spUp .7s .5s ease-out both}
-.spTag{font:italic 400 21px "Instrument Serif",Georgia,serif;color:#e59a2b;margin-top:8px;animation:spUp .7s .9s ease-out both}
+.spName{font-size:50px;color:#f3edf5;margin-top:18px;animation:spUp .7s .5s ease-out both}
+.spTag{font:italic 400 19px Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;color:#e59a2b;margin-top:8px;animation:spUp .7s .9s ease-out both}
 @keyframes spPop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}@keyframes spDraw{to{stroke-dashoffset:0}}@keyframes spUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.spLogo,.spDot,.spName,.spTag{animation:none}.spd{animation:none;stroke-dashoffset:0}}
 .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center;z-index:10}
@@ -203,10 +205,10 @@ body.focusing #mcard{border-color:transparent;box-shadow:none;background:transpa
 <body>
 <div id="splash" aria-hidden="true"><div class="spIn">
   <svg viewBox="0 0 200 200" class="spLogo"><defs><clipPath id="spq"><rect width="200" height="200" rx="46"/></clipPath></defs><rect width="200" height="200" rx="46" fill="#5a3468"/><g clip-path="url(#spq)" fill="none" stroke="#f3edf5" stroke-width="9" stroke-linecap="round"><circle class="spd" pathLength="1" cx="92" cy="112" r="76" opacity=".32" style="animation-delay:.15s"/><circle class="spd" pathLength="1" cx="95" cy="109" r="56" opacity=".55" style="animation-delay:.35s"/><circle class="spd" pathLength="1" cx="97" cy="106" r="37" opacity=".82" style="animation-delay:.55s"/></g><circle class="spDot" cx="100" cy="104" r="18" fill="#e59a2b"/></svg>
-  <div class="spName">Cultiva</div><div class="spTag">The practice of becoming</div></div></div>
+  <div class="spName wm" aria-label="Cultiva"><span aria-hidden="true">Cult<span class="ii">ı<span class="dt"></span></span>va</span></div><div class="spTag">The practice of becoming</div></div></div>
 <div class="wrap">
   <header class="top">
-    <div class="brandrow"><svg class="logo" viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="lq"><rect width="200" height="200" rx="46"/></clipPath></defs><rect width="200" height="200" rx="46" fill="#4a2858"/><g clip-path="url(#lq)" fill="none" stroke="#f3edf5" stroke-width="9"><circle cx="92" cy="112" r="76" opacity=".32"/><circle cx="95" cy="109" r="56" opacity=".55"/><circle cx="97" cy="106" r="37" opacity=".82"/></g><circle cx="100" cy="104" r="18" fill="#e59a2b"/></svg><div><h1>Cultiva</h1><div class="slogan">The practice of becoming</div><div class="sub" id="hello"></div></div></div>
+    <div class="brandrow"><svg class="logo" viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="lq"><rect width="200" height="200" rx="46"/></clipPath></defs><rect width="200" height="200" rx="46" fill="#4a2858"/><g clip-path="url(#lq)" fill="none" stroke="#f3edf5" stroke-width="9"><circle cx="92" cy="112" r="76" opacity=".32"/><circle cx="95" cy="109" r="56" opacity=".55"/><circle cx="97" cy="106" r="37" opacity=".82"/></g><circle cx="100" cy="104" r="18" fill="#e59a2b"/></svg><div><h1 class="wm" aria-label="Cultiva"><span aria-hidden="true">Cult<span class="ii">ı<span class="dt"></span></span>va</span></h1><div class="slogan">The practice of becoming</div><div class="sub" id="hello"></div></div></div>
     <div class="pills"><div class="streak alt"><b id="fit">0</b><span>consistency</span></div><div class="streak"><b id="stk">0</b><span>days in rhythm</span></div></div>
   </header>
   <div class="note" id="note" hidden></div>
@@ -365,6 +367,10 @@ body.focusing #mcard{border-color:transparent;box-shadow:none;background:transpa
   </form>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<div class="cel" id="whatsNew" hidden role="dialog" aria-modal="true" aria-labelledby="wnT"><div class="celbox" style="text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px">
+  <h2 id="wnT" style="margin-top:0">What's new in Cultiva</h2>
+  <ul class="wnl"><li><b>New sounds.</b> Stream, Thunderstorm, Birds, Soft brushing, Gentle tapping and Keyboard typing. Stream replaces Fountain.</li><li><b>Preview.</b> Tap it next to any sound to hear 10 seconds before you start.</li><li><b>Tap a pillar to jump there.</b> The Meditation, Gratitude and Journaling tiles take you straight to that practice.</li><li><b>Finish writing.</b> Once your journaling is done, this button stops the clock whenever you're ready.</li><li><b>Practice shortcuts.</b> Buttons at the top of Practice take you to Breathwork, Meditation focus and Journaling style once they're open.</li></ul>
+  <div class="row" style="justify-content:flex-start;margin-top:14px"><button class="btn pri" id="wnOk">Got it</button><button class="btn" id="wnTry">Hear the new sounds</button></div></div></div>
 <div class="cel" id="askShare" hidden role="dialog" aria-modal="true" aria-labelledby="askT"><div class="celbox" style="text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px">
   <h2 id="askT" style="margin-top:0">A quick privacy update</h2>
   <p style="color:var(--ink);margin:0 0 8px">We updated <a href="privacy.html#privacy" target="_blank" rel="noopener" style="color:var(--plum)">Privacy &amp; Care</a>. Here's what changed:</p>
@@ -849,7 +855,7 @@ $('#editPlan').onclick=()=>openSheet(false);
 $('#cancel').onclick=()=>$('#sheet').hidden=true;
 $('#setup').onsubmit=e=>{
   e.preventDefault();const old=S.profile;const ms=clamp($('#fMs').value,2,120),js=clamp($('#fJs').value,1,60);
-  S.profile=Object.assign({},old||{},{name:$('#fName').value.trim().slice(0,40),username:$('#fUser').value.trim().replace(/^@/,'').replace(/[^A-Za-z0-9_]/g,'').slice(0,20),mStart:ms,mGoal:Math.max(ms,clamp($('#fMg').value,2,120)),jStart:js,jGoal:Math.max(js,clamp($('#fJg').value,1,60)),pace:(document.querySelector('input[name=pace]:checked')||{}).value||'steady',startDate:old&&!$('#fRestart').checked?old.startDate:tk(),badges:old&&old.badges||[]});
+  S.profile=Object.assign({},old||{},{name:$('#fName').value.trim().slice(0,40),username:$('#fUser').value.trim().replace(/^@/,'').replace(/[^A-Za-z0-9_]/g,'').slice(0,20),mStart:ms,mGoal:Math.max(ms,clamp($('#fMg').value,2,120)),jStart:js,jGoal:Math.max(js,clamp($('#fJg').value,1,60)),pace:(document.querySelector('input[name=pace]:checked')||{}).value||'steady',startDate:old&&!$('#fRestart').checked?old.startDate:tk(),newsSeen:old?old.newsSeen:NEWS_ID,badges:old&&old.badges||[]});
   S.profile.askedShare=true;
   {const u=S.profile.username,share=!!u&&$('#fShare').checked;S.profile.shareName=share;
    if(!old){pingNew(share?u:'');if(share)S.profile.introSent=true}
@@ -861,7 +867,12 @@ const NOTIFY_TOPIC='cultiva-27114bac3e58a042dfc7';
 function ntfy(msg){try{if(!/^https?:/.test(location.protocol))return;fetch('https://ntfy.sh/'+NOTIFY_TOPIC,{method:'POST',body:msg}).catch(()=>{})}catch(e){}}
 function pingNew(u){ntfy(u?'@'+u+' just started Cultiva 🌱':'Someone new just started Cultiva 🌱')}
 function pingHello(u){ntfy('@'+u+' says hi from Cultiva 👋')}
-function maybeAskShare(){const p=S.profile;if(!p||p.askedShare||p.introSent||!$('#cel').hidden||document.body.classList.contains('focusing')||!$('#sheet').hidden)return;$('#askUser').value=p.username||'';$('#askShare').hidden=false}
+const NEWS_ID='2026-12-sounds';
+function maybeNews(){const p=S.profile;if(!p||p.newsSeen===NEWS_ID||!$('#cel').hidden||document.body.classList.contains('focusing')||!$('#sheet').hidden||!$('#askShare').hidden)return false;$('#whatsNew').hidden=false;return true}
+function closeNews(){$('#whatsNew').hidden=true;S.profile.newsSeen=NEWS_ID;queue('profile')}
+$('#wnOk').onclick=()=>{closeNews();setTimeout(maybeAskShare,500)};
+$('#wnTry').onclick=()=>{closeNews();document.querySelector('.tabs button[data-v=today]').click();const d=document.querySelector('#mcard details.sset');if(d)d.open=true;setTimeout(()=>{const x=document.querySelector('#mcard .sndSel');if(x){x.scrollIntoView({behavior:'smooth',block:'center'});const row=x.closest('.snd');row&&row.animate&&row.animate([{boxShadow:'0 0 0 0 #e59a2b00'},{boxShadow:'0 0 0 5px #e59a2b66'},{boxShadow:'0 0 0 0 #e59a2b00'}],{duration:1400})}},150)};
+function maybeAskShare(){const p=S.profile;if(!p||p.askedShare||p.introSent||!$('#whatsNew').hidden||!$('#cel').hidden||document.body.classList.contains('focusing')||!$('#sheet').hidden)return;$('#askUser').value=p.username||'';$('#askShare').hidden=false}
 function closeAsk(){$('#askShare').hidden=true;S.profile.askedShare=true;queue('profile')}
 $('#askNo').onclick=closeAsk;$('#askUser').addEventListener('input',()=>{const h=$('#askHint');if(h.classList.contains('msg-warn')){clearMsg(h);h.className='muted';h.textContent='Letters, numbers and underscores.'}});
 $('#askYes').onclick=()=>{const u=$('#askUser').value.trim().replace(/^@/,'').replace(/[^A-Za-z0-9_]/g,'').slice(0,20);if(!u){warnMsg($('#askHint'),'Add a username first, or choose "No, keep me anonymous."');$('#askUser').focus();return}
@@ -904,8 +915,8 @@ $('#wipe').onclick=()=>{if(!wipeArm){wipeArm=true;$('#wipe').textContent='Tap ag
 $('#copyJ').onclick=async()=>{const txt=Object.keys(S.days).sort().filter(k=>S.days[k].j||S.days[k].gDone||S.days[k].intention).map(k=>{const d=S.days[k];return k+(d.intention?'\nIntention: '+d.intention:'')+'\nGrateful for: '+(d.g||[]).filter(x=>x).join('; ')+((d.jPrompts||[]).length?'\nPrompt: '+d.jPrompts.join(' / '):'')+'\n'+(d.j||'')}).join('\n\n---\n\n');try{await navigator.clipboard.writeText(txt||'(empty)');toast('Journal copied')}catch(err){toast('Copy was blocked here',true)}};
 
 setInterval(()=>{mTick();jTick();if(tk()!==curDay){curDay=tk();sel=curDay;render()}},250);
-loadLocal();checkBadges(true);render();restoreSess();setTimeout(maybeAskShare,3200);
-{const sp=$('#splash'),hide=()=>{if(!sp.classList.contains('out')){sp.classList.add('out');setTimeout(()=>sp.remove(),700)}};sp.addEventListener('click',hide);setTimeout(hide,2300)}
+loadLocal();checkBadges(true);render();restoreSess();setTimeout(()=>{if(!maybeNews())maybeAskShare()},3300);
+{const sp=$('#splash'),hide=()=>{if(!sp.classList.contains('out')){sp.classList.add('out');setTimeout(()=>sp.remove(),700)}};sp.addEventListener('click',hide);setTimeout(hide,3000)}
 
 }
 </script>
